@@ -4,3 +4,8 @@ _private/
 
 # Local-only previews and experiments.
 _dev/
+
+# Older case studies, not published.
+work/statement-onboarding/
+work/ai-reporting/
+work/flow-options/

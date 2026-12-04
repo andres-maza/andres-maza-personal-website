@@ -5,14 +5,14 @@
 }
 
 :root {
-  /* Dark (default): true black. Text is dimmed a step because bright text glows most on pure black. */
-  --bg: #000000;
-  --fg: #D6D6D6;
-  --card-bg: #111112;
-  --rule: rgba(214, 214, 214, 0.16);
+  /* One theme, light and dark alike: Studio RAN's cool grey field, pure black ink (14.7:1). */
+  --bg: #D6D8D9;
+  --fg: #000000;
+  --card-bg: #E4E6E7;
+  --rule: rgba(0, 0, 0, 0.2);
   --logo: var(--fg);   /* brand colour = ink: the logo and links share the text colour */
-  /* Light text on dark looks heavier (irradiation); 350 matches the perceived weight of 400 on light. */
-  --weight: 350;
+  /* One weight: dark ink on the one field. */
+  --weight: 400;
 
   /* Type: one family (Geist), one weight, three sizes on one modular scale (Bringhurst):
      the golden section, 1 : 1.618, from the body size.
@@ -22,13 +22,13 @@
   --text-m: 23px;   /* everything you read, including labels */
   --lh-m: calc(28 / 23);   /* 28px (≈1.22): the unit; splits into whole 7 · 14 · 28 · 56 */
   --track-m: 0.02em;   /* ≈0.5px: a touch of air for Geist at text sizes (a deliberate exception to Bringhurst's 'don't letterspace lowercase') */
-  --text-l: round(calc(var(--text-m) * var(--ratio)), 1px);   /* case study titles: one step up */
+  --text-l: round(calc(var(--text-m) * var(--ratio)), 1px);   /* one step up: 37 / 32 */
   --lh-l: 1.02;
   --track-l: -0.025em;                     /* display sizes can take tightening */
   --text-s: max(13px, round(calc(var(--text-m) / var(--ratio)), 1px));  /* captions, credits: one step down; 13px floor on phones */
   --text-sm: round(calc(var(--text-m) / sqrt(var(--ratio))), 1px);  /* small body: a half step down (double-stranded scale) */
   --lh-s: 1.4;
-  --muted: 0.55;   /* #767676 on black: 4.6:1 */
+  --muted: 0.6;   /* grey ≥ 4.5:1 on the grey field (5.1:1) */
 
   /* Vertical rhythm: every vertical space is a multiple of one line of body text. */
   --unit: calc(var(--text-m) * var(--lh-m));   /* 28px desktop, 24px mobile: ½ = 14/12, ¼ = 7/6 */
@@ -46,17 +46,6 @@
   --measure: clamp(min(100%, calc(var(--text-m) * 25)), 54vw, calc(var(--text-m) * 32.5));   /* ~54% of the window; cap keeps full lines ≤ 75 characters */
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    /* One flat field: pure white, near-black ink (18.9:1, calmer than pure black). */
-    --bg: #FFFFFF;
-    --fg: #111111;
-    --card-bg: #EDEDED;
-    --rule: rgba(17, 17, 17, 0.2);
-    --weight: 400;
-    --muted: 0.6;   /* grey ≥ 4.5:1 on white (5.0:1) */
-  }
-}
 
 body {
   background: var(--bg);
@@ -167,7 +156,7 @@ a:hover { text-decoration-thickness: 2px; }
 .home .logo-sidebar svg { height: calc(1cap * 3 / 2); margin-top: calc(1cap * (1 - 3 / 2)); }
 
 /* Bio: 3 of 6 columns. */
-.home .bio { grid-column: 1 / span 6; grid-row: 2; max-width: none; }
+.home .bio { grid-column: 1 / span 6; grid-row: 2; max-width: none; margin-top: var(--unit); }   /* two lines under the top row, as the case study's title */
 
 /* The name in the bio is a <mark> (name.js scrambles it). For now it's set plain, like
    the text around it. The ink-block emphasis, to bring back:
@@ -211,8 +200,7 @@ mark {
 .topbar .navlinks + .navlinks { margin-left: auto; }   /* a second group goes right; a lone group stays left */
 /* Icons beside text are drawn with a 2px line whatever their size, close to the text’s stems. */
 .work-lock svg * { stroke-width: 2px; vector-effect: non-scaling-stroke; }
-.navlinks a { color: var(--fg); opacity: var(--muted); transition: opacity 0.2s ease; }
-.navlinks a:hover, .navlinks a:focus-visible { opacity: 1; }
+.navlinks a { color: var(--fg); }   /* in ink, as every link (the underline thickens on hover) */
 
 /* Work: a strip of slides. Each slide is 4 of the 6 columns (one wider than the bio),
    starting at column 1; the strip runs past both gutters to the window's edges, so the
@@ -308,6 +296,7 @@ mark {
   gap: calc(var(--unit) / 2);
   width: 100%;
   max-width: var(--wrap);
+  margin-top: var(--unit);   /* two lines under the top row, as the homepage and the case studies */
 }
 
 .work-list {
@@ -324,7 +313,7 @@ mark {
   grid-template-columns: 1fr calc(var(--unit) * 6) calc(var(--unit) * 2) var(--u2);
   align-items: baseline;
   gap: var(--u2);
-  padding: calc(var(--unit) / 2 - 0.5px) 0;   /* row + 1px rule = 2 lines */
+  padding: calc(var(--unit) - 0.5px) 0;   /* a line above and below: row + 1px rule = 3 lines */
   color: var(--fg);
   text-decoration: none;
 }
@@ -350,13 +339,12 @@ mark {
   vertical-align: baseline;
 }
 
-a.work-row .work-title {
-  transition: transform 0.25s ease;
-}
-
 a.work-row:hover .work-title,
-a.work-row:focus-visible .work-title {
-  transform: translateX(var(--u4));
+a.work-row:focus-visible .work-title {   /* underlined on hover, as a link is */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
 }
 
 .work-row.is-soon {
@@ -365,6 +353,7 @@ a.work-row:focus-visible .work-title {
 
 .work-row.is-soon .work-title {
   opacity: 0.4;
+  grid-column: 1 / -1;   /* a note with no company or year: the whole row */
 }
 
 /* Cursor-following preview, desktop pointers only */
@@ -434,3 +423,10 @@ a.work-row:focus-visible .work-title {
   }
 
 }
+
+/* Opening: the bio and the work reel fade in (the top row and footer stay put), on the case studies’ curve.
+   Fade only: the name’s own scramble is the motion here. */
+@media (prefers-reduced-motion: no-preference) {
+  .home > .bio, .home > .reel { animation: home-in 1s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+}
+@keyframes home-in { from { opacity: 0; } to { opacity: 1; } }

@@ -125,7 +125,11 @@
         settling.push(setTimeout(function () { reset(l); }, i * SETTLE_MS));
       });
     };
+    // Only while the name is on screen: scrambling one nobody can see is wasted work mid-scroll.
+    let seen = true;
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(host);
     const moved = function (distance) {
+      if (!seen) return;
       settling.forEach(clearTimeout); settling = [];
       travelled += distance;
       const now = performance.now();
@@ -172,9 +176,9 @@
     return moved;
   };
 
-  // The favicon: the name's first letter, knocked out of a block of the signature blue, scrambling with
-  // the name (on load and as the pointer moves; it holds still while anything scrolls) and settling back to a
-  // plain "A". Drawn on a canvas and swapped into the tab's icon. Browsers that ignore
+  // The favicon: a condensed serif "A" (Instrument Serif), black on a block of the site's grey, scrambling with
+  // the name through the "A"'s forms and faces (on load and as the pointer moves; it holds still while anything
+  // scrolls) and settling back to the serif "A". Drawn on a canvas and swapped into the tab's icon. Browsers that ignore
   // icon changes (Safari) keep the static one from the page's <link>.
   const favicon = function () {
     const link = document.querySelector('link[rel~="icon"]');
@@ -190,10 +194,10 @@
       const key = style + text;
       if (frames.has(key)) return frames.get(key);
       const st = STYLES[style];
-      ctx.fillStyle = '#1C00F0';   // the signature blue
+      ctx.fillStyle = '#D6D8D9';   // the site's grey
       ctx.fillRect(0, 0, S, S);
-      ctx.fillStyle = '#fff';
-      ctx.font = (st.italic ? 'italic ' : '') + '400 ' + S * 0.85 + 'px ' + st.family;   // capital about 61% of the square, as in Studio RAN's
+      ctx.fillStyle = '#000';
+      ctx.font = (st.italic ? 'italic ' : '') + '400 ' + S * 0.9 + 'px ' + st.family;
       const m = ctx.measureText(text);
       // centre the glyph's ink, whatever its face's metrics
       const x = (S - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft)) / 2 + m.actualBoundingBoxLeft;
@@ -223,14 +227,14 @@
       };
       idle(next);
     };
-    const plain = function () { draw(0, 'A'); };
-    const shuffle = function () {
+    const plain = function () { draw(3, 'A'); };   // at rest: the condensed serif "A" (Instrument Serif)
+    const shuffle = function () {   // the name's "A" in all its forms (A, a, 4, @, Λ) and faces, as before
       let style, text;
       do {
         style = Math.floor(Math.random() * STYLES.length);
         text = Math.random() < ALT_CHANCE ? ALT.a[Math.floor(Math.random() * ALT.a.length)]
              : Math.random() < 0.5 ? 'A' : 'a';
-      } while (style === 0 && text === 'A');
+      } while (style === 3 && text === 'A');
       draw(style, text);
     };
     let travelled = 0, lastChange = 0, restTimer = null, running = false, lastScroll = -1e9;
