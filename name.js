@@ -262,8 +262,10 @@
       };
       tick();
     };
-    ready.then(function () { plain(); prepare(); intro(INTRO_MS); });
-    return moved;
+    // Still for now: the serif "A" is drawn once, in Instrument Serif, and held. To bring the scramble back:
+    // ready.then(function () { plain(); prepare(); intro(INTRO_MS); }); return moved;
+    ready.then(plain);
+    return null;
   };
 
   const movers = names.map(scrambler);
