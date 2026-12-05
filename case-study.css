@@ -1182,15 +1182,16 @@
   height: calc(var(--unit) * 2);
   padding: 0 var(--unit);
   border-radius: var(--radius);
-  background: var(--fg);
-  color: var(--bg);
+  border: 1px solid var(--fg);   /* an ink outline on the field, words in ink */
+  background: transparent;
+  color: var(--fg);
   white-space: nowrap;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
 }
-.cs-lock button:hover { opacity: 0.85; }
+.cs-lock button:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
 .cs-lock button:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
 .cs-lock button[disabled] { opacity: var(--muted); cursor: progress; }
-.cs-lock .cs-lock-error { opacity: 1; min-height: var(--unit); }   /* body size, full ink; its line is always reserved */
+.cs-lock .cs-lock-error { opacity: 1; min-height: var(--unit); margin-top: var(--u2); }   /* body size, full ink, half a line under the field (as the button is beside it); its line is always reserved */
 /* A wrong password: the field shakes no. */
 @keyframes cs-shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(calc(var(--u4) * -1)); } 40%, 80% { transform: translateX(var(--u4)); } }
 .cs-lock-field.is-wrong { animation: cs-shake 0.32s ease-in-out; }
