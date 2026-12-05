@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found — Andres Maza</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23D6D8D9'/><text x='32' y='53' fill='%23000' font-family='Instrument Serif,Georgia,serif' font-size='60' text-anchor='middle'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@350..400&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,400;1,400&family=Instrument+Serif:ital@0;1&family=Pixelify+Sans&text=AaNnDdRrEeSs4%40%CE%9B%D0%98%C5%8B%C3%B0%C3%90%D0%AF%CA%803%C9%99%E2%82%AC5%24%CA%83&display=swap" />
+  <!-- GitHub Pages serves this page for any missing address, at any depth: every link is from the root. -->
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* The homepage's frame: the top row, a few words where the bio starts, the © line on the bottom margin. */
+    .home { min-height: 100svh; grid-template-rows: auto auto 1fr; padding-bottom: var(--unit); }
+    .lost-foot { grid-column: 1 / -1; grid-row: 3; align-self: end; margin-top: calc(var(--unit) * 3); }
+    .wordmark-end a { text-decoration: none; }
+    @media (max-width: 800px) { .lost-foot { grid-row: auto; } }
+  </style>
+</head>
+<body>
+  <div class="home">
+
+    <header class="topbar">
+      <a href="/">← Home</a>
+      <nav class="navlinks" aria-label="Site">
+        <a href="/work/">Case studies</a>
+      </nav>
+    </header>
+
+    <main class="bio">
+      <h1 style="font: inherit">This page doesn’t exist, or it’s moved.</h1>
+    </main>
+
+    <footer class="lost-foot">
+      <p class="wordmark-end"><span class="muted">©&nbsp;<span data-year>2026</span></span>&nbsp;<a href="/" aria-label="Andres Maza, home"><span data-scramble="bottom">Andres</span></a></p>
+    </footer>
+
+  </div>
+
+  <script src="/name.js"></script>
+  <script>document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+</body>
+</html>
