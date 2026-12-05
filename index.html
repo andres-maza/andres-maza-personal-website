@@ -11,6 +11,17 @@
   <!-- Faces for the name scramble (name.js), subset to its few characters -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,400;1,400&family=Instrument+Serif:ital@0;1&family=Pixelify+Sans&text=AaNnDdRrEeSs4%40%CE%9B%D0%98%C5%8B%C3%B0%C3%90%D0%AF%CA%803%C9%99%E2%82%AC5%24%CA%83&display=swap" />
   <link rel="stylesheet" href="styles.css" />
+  <!-- A share link to the homepage (#k=…, see README): remember the case studies' password on this
+       device for 30 days, as unlock.js does once it works, and take the key out of the address bar. -->
+  <script>(function () {
+    var m = location.hash.match(/^#(?:.*&)?k=([^&]+)/);
+    if (!m) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    try {
+      var p; try { p = decodeURIComponent(m[1]); } catch (e) { p = m[1]; }
+      localStorage.setItem('cs-pass', JSON.stringify({ p: p, until: Date.now() + 30 * 864e5 }));
+    } catch (e) {}
+  })();</script>
 </head>
 <body>
   <div class="home">

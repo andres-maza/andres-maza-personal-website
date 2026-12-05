@@ -13,7 +13,7 @@ ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))
 KEEP = os.path.expanduser('~/.phone-preview')
 PORT = 8443
 TOP = {'index.html', 'styles.css', 'case-study.css', 'carousel.js', 'name.js', 'unlock.js', 'present.js', 'work.js', 'stage.js', 'sky.js', 'loops.js'}
-DIRS = {'images', 'work'}
+DIRS = {'images', 'work', 'resume'}
 
 def ip():
     for dev in ('en0', 'en1'):

@@ -13,7 +13,25 @@
   const button = form.querySelector('button');
   const error = form.querySelector('.cs-lock-error');
   const field = form.querySelector('.cs-lock-field');
+  // Once the password works it's remembered on this device (localStorage) for 30 days from the
+  // last visit, so coming back, even without a share link, opens the case studies straight away.
+  // The homepage's share link (index.html) saves it the same way.
   const STORE = 'cs-pass';
+  const KEEP = 30 * 864e5;
+  function keep(password) {
+    try { localStorage.setItem(STORE, JSON.stringify({ p: password, until: Date.now() + KEEP })); } catch (e) {}
+  }
+  function recall() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (s && s.until > Date.now()) return s.p;
+      localStorage.removeItem(STORE);
+    } catch (e) {}
+    try { return sessionStorage.getItem(STORE); } catch (e) { return null; }   // saved before this change
+  }
+  function forget() {
+    try { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE); } catch (e) {}
+  }
 
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
@@ -50,12 +68,10 @@
     document.dispatchEvent(new Event('cs-revealed'));
   }
 
-  async function attempt(password, remember) {
+  async function attempt(password) {
     try {
       reveal(await decrypt(password));
-      if (remember) {
-        try { sessionStorage.setItem(STORE, password); } catch (e) {}
-      }
+      keep(password);   // (re)starts the 30 days
       return true;
     } catch (e) {
       return false;
@@ -67,7 +83,7 @@
     if (!input.value) return;
     button.disabled = true;
     error.textContent = '';
-    const ok = await attempt(input.value, true);
+    const ok = await attempt(input.value);
     if (!ok) {
       button.disabled = false;
       error.textContent = 'That password didn’t work. Try again?';
@@ -78,10 +94,26 @@
     }
   });
 
-  // Unlock automatically if a password was entered earlier this session.
-  let saved = null;
-  try { saved = sessionStorage.getItem(STORE); } catch (e) {}
+  // A share link carries the password after the # (#k=the-password): the part of a URL
+  // browsers never send to the server. Read it, then take it out of the address bar straight away,
+  // so it isn't left in screenshots or copied on with the page's address.
+  function fromLink() {
+    const m = location.hash.match(/^#(?:.*&)?k=([^&]+)/);
+    if (!m) return null;
+    history.replaceState(null, '', location.pathname + location.search);
+    try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+  }
+
+  // Unlock automatically from a share link, or with the password remembered on this device
+  // (forgotten if it no longer works, e.g. after a password change).
+  const linked = fromLink();
+  const saved = recall();
   const root = document.documentElement;
-  if (saved) attempt(saved, false).then(function () { root.classList.remove('cs-unlocking'); });
-  else root.classList.remove('cs-unlocking');
+  const done = function () { root.classList.remove('cs-unlocking'); };
+  const trySaved = function () {
+    if (!saved || saved === linked) return done();
+    attempt(saved).then(function (ok) { if (!ok) forget(); done(); });
+  };
+  if (linked) attempt(linked).then(function (ok) { if (ok) done(); else trySaved(); });
+  else trySaved();
 })();

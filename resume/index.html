@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Andres Maza — Résumé</title>
+  <meta name="description" content="Résumé of Andres Maza, product designer in Brooklyn, NY." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23D6D8D9'/><text x='32' y='53' fill='%23000' font-family='Instrument Serif,Georgia,serif' font-size='60' text-anchor='middle'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@350..400&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,400;1,400&family=Instrument+Serif:ital@0;1&family=Pixelify+Sans&text=AaNnDdRrEeSs4%40%CE%9B%D0%98%C5%8B%C3%B0%C3%90%D0%AF%CA%803%C9%99%E2%82%AC5%24%CA%83&display=swap" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    /* Résumé: not linked from anywhere (noindex). The homepage's frame and grid: the top row,
+       who and how to reach on the left (4 half columns), the record on the right (from the
+       7th), years in a column of their own. scripts/resume-pdf.sh prints it to the PDF. */
+    .cv-id { grid-column: 1 / span 4; grid-row: 2; margin-top: var(--unit); }
+    .cv-body { grid-column: 7 / -1; grid-row: 2; margin-top: var(--unit); }
+    .cv-id p + p { margin-top: var(--unit); }
+    .cv-id a { overflow-wrap: anywhere; }
+    .cv-sub { display: block; margin-top: var(--u4); }   /* a line that belongs to the one above: a quarter line apart */
+    .cv-key { display: block; opacity: var(--muted); margin-bottom: var(--u4); }   /* a quarter line under each label, as under a company */
+    .cv-section + .cv-section { margin-top: calc(var(--unit) * 3); }   /* three lines between sections */
+    .cv-label { font: inherit; opacity: var(--muted); margin-bottom: var(--unit); }
+    .cv-entry + .cv-entry { margin-top: calc(var(--unit) * 2); }   /* two between entries */
+    .cv-row { display: grid; grid-template-columns: calc(var(--unit) * 6) minmax(0, 1fr); column-gap: var(--u2); }
+    .cv-row > :first-child { font-variant-numeric: lining-nums tabular-nums; }
+    .cv-row > * { min-width: 0; }
+    .cv-entry > .cv-row { margin-top: var(--u4); }   /* a quarter line between roles, and under the company */
+    .cv-note { opacity: var(--muted); }
+    .home:has(> .cv-body) { min-height: 100svh; grid-template-rows: auto auto 1fr; padding-bottom: var(--unit); }   /* as the case studies: the © line on the bottom margin */
+    .cv-foot { grid-column: 1 / -1; grid-row: 3; align-self: end; margin-top: calc(var(--unit) * 3); }
+    .wordmark-end a { text-decoration: none; }
+
+    @media screen and (max-width: 1200px) { .cv-id { grid-column: 1 / span 5; } }
+    @media screen and (max-width: 940px) {
+      .cv-id, .cv-body { grid-column: 1 / -1; }
+      .cv-body { grid-row: 3; margin-top: calc(var(--unit) * 2); }
+      .cv-foot { grid-row: 4; }
+      .home:has(> .cv-body) { grid-template-rows: auto auto auto 1fr; }
+    }
+    @media screen and (max-width: 800px) {
+      .cv-id, .cv-body, .cv-foot { grid-column: 1; grid-row: auto; }
+      .cv-id { margin-top: 0; }
+      .cv-body { margin-top: var(--unit); }
+      .cv-foot { margin-top: calc(var(--unit) * 2); }
+    }
+    @media screen and (max-width: 600px) {
+      .cv-row { grid-template-columns: 1fr; }   /* phones: the years sit over the role */
+      .cv-row + .cv-row { margin-top: var(--u2); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .cv-id, .cv-body { animation: home-in 1s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+    }
+
+    /* Print (and the PDF): one US Letter page on the site's grey, the same layout set smaller.
+       Body 14 on a 20 line, so ½ and ¼ lines stay whole (10, 5). */
+    @page { size: letter; margin: 0; }
+    @media print {
+      :root { --text-m: 14px; --lh-m: calc(20 / 14); }
+      html, body { background: var(--bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { min-height: 0; }
+      .home { padding: calc(var(--unit) * 3); grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 0; }   /* the page is under 800px: keep the 12 columns */
+      .topbar, .cv-foot { display: none; }
+      .home:has(> .cv-body) { min-height: 0; }
+      .cv-id, .cv-body { animation: none; grid-row: 1; margin-top: 0; }
+      .cv-id { grid-column: 1 / span 4; }
+      .cv-body { grid-column: 6 / -1; }
+      .cv-row { grid-template-columns: calc(var(--unit) * 5) minmax(0, 1fr); }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="home">
+
+    <header class="topbar">
+      <a href="../">← Home</a>
+      <nav class="navlinks" aria-label="Résumé">
+        <a href="andres-maza-resume.pdf" download>Download PDF</a>
+      </nav>
+    </header>
+
+    <!-- Who, and how to reach -->
+    <aside class="cv-id">
+      <h1 style="font: inherit">Andres Maza</h1>
+      <p class="muted" style="margin-top: 0">he/him/his</p>
+      <p>Staff Product Designer, Brooklyn, NY</p>
+      <p><span class="cv-key">Website</span><a href="https://www.andresmaza.com">andresmaza.com</a><!-- password: added only to the private PDF (scripts/resume-pdf.sh) --></p>
+      <p><span class="cv-key">Email</span><a href="mailto:hello@andresmaza.com">hello@andresmaza.com</a></p>
+      <p><span class="cv-key">LinkedIn</span><a href="https://linkedin.com/in/andres-maza">linkedin.com/in/andres-maza</a></p>
+    </aside>
+
+    <main class="cv-body">
+
+      <section class="cv-section">
+        <h2 class="cv-label">Experience</h2>
+
+        <div class="cv-entry">
+          <p>Betterment <span class="cv-note">New York, NY</span></p>
+          <div class="cv-row"><span>2025–Present</span><span>Staff Product Designer</span></div>
+          <div class="cv-row"><span>2024–2025</span><span>Senior Product Designer</span></div>
+          <div class="cv-row"><span>2023</span><span>Product Designer</span></div>
+        </div>
+
+        <div class="cv-entry">
+          <p>Vidmob <span class="cv-note">New York, NY</span></p>
+          <div class="cv-row"><span>2019–2023</span><span>Senior Product Designer</span></div>
+        </div>
+
+        <div class="cv-entry">
+          <p>Barrel <span class="cv-note">New York, NY</span></p>
+          <div class="cv-row"><span>2016–2018</span><span>Designer</span></div>
+          <div class="cv-row"><span>2014–2016</span><span>Junior Designer</span></div>
+        </div>
+
+        <div class="cv-entry">
+          <p>Elastic People <span class="cv-note">Miami, FL</span></p>
+          <div class="cv-row"><span>2012–2014</span><span>Graphic Designer</span></div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-label">Education</h2>
+        <div class="cv-entry">
+          <div class="cv-row"><span>2017</span><span>Web Development Immersive<br /><span class="cv-note">General Assembly</span></span></div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-row"><span>2009–2012</span><span>B.F.A. in Graphic Design<br /><span class="cv-note">Ai Miami International University of Art and Design</span></span></div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-label">Tools</h2>
+        <p>Claude, Claude Code, Figma, Adobe Creative Suite, HTML, CSS, JavaScript</p>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-label">Languages</h2>
+        <p>English and Spanish <span class="cv-note">native or bilingual</span></p>
+      </section>
+
+    </main>
+
+    <footer class="cv-foot">
+      <p class="wordmark-end"><span class="muted">©&nbsp;<span data-year>2026</span></span>&nbsp;<a href="../" aria-label="Andres Maza, home"><span data-scramble="bottom">Andres</span></a></p>
+    </footer>
+
+  </div>
+
+  <script src="../name.js"></script>
+  <script>document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+</body>
+</html>

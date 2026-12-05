@@ -22,6 +22,12 @@ Each case study lives at `work/<slug>/index.html` and is listed on the case stud
 
 The title and description on the lock screen are public. Everything else is encrypted. Use one password for all protected case studies, so a visitor who unlocks one can read the rest in the same session. Keep `_private/` backed up somewhere other than this repo, since it isn't committed.
 
+## Share links
+
+A link can carry the password so the reader skips the lock: add `#k=` and the password to the homepage's or any protected page's address, e.g. `https://www.andresmaza.com/#k=…` (the homepage just remembers it, so Case studies opens unlocked). (A password with spaces or symbols needs them percent-encoded, as any URL does.)
+
+The part after `#` is never sent to the server; `unlock.js` (or the homepage) reads it and takes it out of the address bar. Once the password works, by link or typed, it's remembered on that device (localStorage) for 30 days from the last visit, so coming back without the link opens the case studies straight away. Anyone the link is forwarded to gets in too, as with the password itself. Changing the password retires every link, and a remembered password that stops working is forgotten.
+
 ## Local preview
 
 ```sh

@@ -9,3 +9,6 @@ _dev/
 work/statement-onboarding/
 work/ai-reporting/
 work/flow-options/
+
+# Temporary page copies for the private résumé PDF (scripts/resume-pdf.sh)
+resume/.private-*.html
