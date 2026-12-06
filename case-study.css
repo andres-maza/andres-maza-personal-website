@@ -29,11 +29,13 @@
 /* ── Header ── */
 .cs-header { margin-bottom: calc(var(--unit) * 2); }
 :root:not(.is-presenting) .cs > .cs-header:first-child { margin-top: var(--unit); }   /* two lines below the top row; presenting keeps one */
+:root:not(.is-presenting) .cs > .cs-header:has(+ .cs-hero) { margin-bottom: calc(var(--unit) * 3); }   /* three lines from the intro to the hero, as from words to every other picture */
 /* The title keeps to the reading column and wraps like the text below (pretty, not balanced). */
 /* The title: one step up the scale (37 / 32 on phones), display tracking, a line and a half of leading so it keeps to the half-line grid. */
-.cs-title { font: inherit; text-wrap: pretty; }   /* body size, like everything else: the header’s place on the page, and the line under it, set it apart */
+.cs-title { font: inherit; text-wrap: pretty; }   /* body size, like everything else: the header’s place on the page, and the lines under it, set it apart */
+.cs-role { font-size: var(--text-s); line-height: calc(var(--unit) * 0.75); margin-top: calc(var(--unit) * 0.75); }   /* my part in the project, a step down the scale (14 / 13) on ¾-line leading (21 / 18), in ink like all body text (one change at a time: size, not colour too), ¾ of a line under the title (21 / 18) */
 .cs-kicker { opacity: var(--muted); }
-.cs-summary { margin-top: calc(var(--unit) * 4); }   /* four lines below the title: space, not size, sets it apart */
+.cs-summary { margin-top: calc(var(--unit) * 3); }   /* three lines below the title (its larger size sets it apart too) */
 .cs-summary + .cs-summary { margin-top: var(--unit); }   /* one blank line between paragraphs, as on the homepage */
 
 /* ── Chapters: one sentence that opens a run of steps; its first words in ink ── */
@@ -962,6 +964,7 @@
 .cs-step-text h2 { font: inherit; letter-spacing: inherit; text-wrap: pretty; }
 :root:not(.is-presenting) .cs-step-text h2 { margin-bottom: var(--u2); }
 :root:not(.is-presenting) .cs-step-text > * { max-width: var(--measure); }
+:root:not(.is-presenting) .cs-step:has(> .cs-media, > .cs-media-grid) > .cs-step-text { margin-top: var(--unit); }   /* three lines from a picture to its own paragraph below, as from words to the label of the picture after them */
 
 /* Wide windows: the text moves beside its picture, in the right 2½ columns, its capitals level
    with the picture's top edge, so the opener, picture and text all start together. The picture has 3½ columns; two lines
@@ -972,6 +975,7 @@
   :root:not(.is-presenting) .cs-step > .cs-media,
   :root:not(.is-presenting) .cs-step > .cs-media-grid { grid-column: 1 / span 7; grid-row: 1; max-width: none; }
   :root:not(.is-presenting) .cs-step > .cs-step-text { grid-column: 8 / -1; grid-row: 1; max-width: none; box-sizing: border-box; padding-left: calc(var(--unit) * 2 - var(--u2)); }   /* with the column gap, two lines */
+  :root:not(.is-presenting) .cs-step:has(> .cs-media, > .cs-media-grid):not(:has(video.cs-loop, .cs-shot)) > .cs-step-text { margin-top: 0; }   /* beside its picture, level with its top (a loop's paragraph stays below, three lines down) */
   :root:not(.is-presenting) .cs-step:has(video.cs-loop, .cs-shot) { display: flex; }   /* a loop stays full width, its paragraph below */
   :root:not(.is-presenting) .cs-step:has(video.cs-loop, .cs-shot) > .cs-step-text { max-width: min(calc(50% - var(--u2) / 2), var(--measure)); padding-left: 0; }
   :root:not(.is-presenting) .cs-step-text > :first-child { text-box: trim-start cap alphabetic; }
@@ -1031,7 +1035,7 @@
 .is-presenting .cs > * { flex: none; width: auto; margin: 0; max-height: 100%; }
 .is-presenting .cs > .cs-header, .is-presenting .cs > .cs-chapter { overflow-y: auto; scrollbar-width: none; }
 .is-presenting .cs > .cs-header { align-self: stretch; display: flex; flex-direction: column; }
-.is-presenting .cs > .cs-header > .cs-summary:first-of-type { margin-top: auto; }   /* the opening slide: the title at the top, the intro in the middle of the room below it, as much space above it as below */
+.is-presenting .cs > .cs-header > .cs-summary:first-of-type { margin-top: calc(var(--unit) * 3); }   /* the opening slide: the title at the top, the intro three lines under it, as on the page */
 .is-presenting .cs > .cs-header > .cs-summary:last-of-type { margin-bottom: auto; }   /* words too long for a short window scroll within their panel (the wheel scrolls them first) */
 .is-presenting .cs > .cs-step:not(:has(.cs-media-label)) { padding-top: calc(var(--unit) * 1.5); }   /* no label: the label’s line and its half-line gap left empty, so every recording’s frame starts at the same height */
 .is-presenting .cs > .cs-chapter { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; }   /* a chapter’s words sit at the foot of the strip, level with the paragraph under the recording before them */
@@ -1206,4 +1210,16 @@
 
 @media (max-width: 600px) {
   .cs-media-grid { grid-template-columns: 1fr; }
+}
+
+/* Phones: the three lines around pictures (and under the title) come down to two, a touch
+   tighter for the small screen; every picture's gaps stay equal above and below. */
+@media (max-width: 600px) {
+  .cs-summary { margin-top: calc(var(--unit) * 2); }
+  .cs-summary + .cs-summary { margin-top: var(--unit); }
+  :root:not(.is-presenting) .cs > .cs-header:has(+ .cs-hero) { margin-bottom: calc(var(--unit) * 2); }
+  .cs > .cs-media { margin-bottom: calc(var(--unit) * 2); }
+  .cs-chapter > .cs-flow { margin-top: calc(var(--unit) * 2); }
+  .cs-chapter:has(+ .cs-step) { margin-bottom: calc(var(--unit) * 2); }
+  :root:not(.is-presenting) .cs-step:has(> .cs-media, > .cs-media-grid) > .cs-step-text { margin-top: 0; }
 }
