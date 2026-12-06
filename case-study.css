@@ -109,6 +109,7 @@
   opacity: .6;
 }
 .cs-sky:not(.is-drawn) { visibility: hidden; }   /* no fade: the blobs are there with the blue from the first frame */
+@media (max-width: 800px) { .cs-sky { display: none; } }   /* phones: just the blue and its grain, no clouds (hidden, the sky never counts as in view, so it does no work) */
 /* Every hero is the same: a 2:1 frame (5:3 on phones), its screen in a glass browser window 76% of
    its width (88% on phones), starting close under the top and running off the bottom: a frosted
    rim with a bright hairline edge, a title bar with three white dots, and no shadow. The sky behind is already soft, so the glass needs no live
