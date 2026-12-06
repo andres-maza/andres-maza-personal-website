@@ -56,6 +56,7 @@
    so the chapter visibly ends there. */
 .cs-step:has(+ .cs-chapter + .cs-chapter) { margin-bottom: calc(var(--unit) * 2.5); }
 .cs-step + .cs-chapter:has(+ .cs-chapter) { margin-bottom: calc(var(--unit) * 5); }
+.cs-step:not(:has(> .cs-step-text)):has(+ .cs-chapter, + .cs-group) { margin-bottom: calc(var(--unit) * 3); }   /* a picture to the words after it: three lines, as words to a picture (a closing line included) */
 /* A chapter that ends on a picture (the before / now loop): two lines below its text, as any chapter's
    first picture, and three above the next step, as between any two pictures. */
 .cs-chapter > .cs-flow { margin-top: calc(var(--unit) * 3); }   /* three lines in from the words, as before any picture */
@@ -1222,4 +1223,5 @@
   .cs-chapter > .cs-flow { margin-top: calc(var(--unit) * 2); }
   .cs-chapter:has(+ .cs-step) { margin-bottom: calc(var(--unit) * 2); }
   :root:not(.is-presenting) .cs-step:has(> .cs-media, > .cs-media-grid) > .cs-step-text { margin-top: 0; }
+  .cs-step:not(:has(> .cs-step-text)):has(+ .cs-chapter, + .cs-group) { margin-bottom: calc(var(--unit) * 2); }
 }
