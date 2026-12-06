@@ -394,8 +394,9 @@ a.work-row:focus-visible .work-title {   /* underlined on hover, as a link is */
 /* ── Responsive ── */
 @media (max-width: 600px) {
   :root {
-    --text-m: 20px;
-    --lh-m: 1.2;
+    --text-m: 18px;
+    --lh-m: calc(24 / 18);   /* the line stays 24px (½ = 12, ¼ = 6): every space on phones as before */
+    --track-m: 0.0055em;   /* ≈0.1px on 18px: narrow lines read tighter */
   }
 
   .page {

@@ -19,9 +19,9 @@ Case studies are also decks (`present.js`, “Presenting” in `case-study.css`)
 The site is built on Bringhurst's *Elements of Typographic Style*. All values derive from three inputs in `styles.css` `:root`: **body size** (`--text-m`), **line height** (`--lh-m`) and **scale ratio** (`--ratio`). Never introduce a hard-coded px value for size or spacing. Express it through the tokens.
 
 **Sizes come from one modular scale.**
-- Golden section, `--ratio: 1.618`, stepped from the body size: 14 · 23 · 37 on desktop (body 23/28, leading ≈1.22), 13 · 20 · 32 on phones (body 20/24; the caption is held at a 13px floor).
+- Golden section, `--ratio: 1.618`, stepped from the body size: 14 · 23 · 37 on desktop (body 23/28, leading ≈1.22), 13 · 18 · 29 on phones (body 18/24, leading ≈1.33, so the 24px line and every space stay; the caption is held at a 13px floor).
 - Compute each step from the body size (`--text-m × ratio^n`), never from the previous rounded step, and round to the nearest whole px with CSS `round()`.
-- A new size must be another step on the scale. Half steps (÷ or × √ratio, Bringhurst's double-stranded scale) are allowed: `--text-sm` is small body, 18px desktop / 16px phone.
+- A new size must be another step on the scale. Half steps (÷ or × √ratio, Bringhurst's double-stranded scale) are allowed: `--text-sm` is small body, 18px desktop / 14px phone.
 - One perceived weight (`--weight`). Show hierarchy with size or opacity (`--muted`), one change at a time. No bold. Emphasis, when needed, is an ink block (`<mark>`: text knocked out of a `--fg` block); the name in the bio is a `<mark>` but currently set plain (the block CSS is commented in `styles.css`). The name scrambles as the pointer moves, the page scrolls or the work reel scrolls (`name.js`): letters swap family, case and lookalike glyphs, each held to one monospace advance with zero line height so the line never moves, then settle back; on page load it scrambles by itself for ~1.6s, slowing down, then settles. Extra faces are subset with Google Fonts' `text=`. One weight, 400: dark ink on the one field.
 
 **Spacing comes from the unit.**
@@ -33,7 +33,7 @@ The site is built on Bringhurst's *Elements of Typographic Style*. All values de
 
 **Measure and text.**
 - Reading width uses `--measure`, which keeps lines within 45–75 characters (about 60 is typical). Don't widen paragraphs past it.
-- Text tracking is `--track-m: 0.02em` (≈0.5px on 23px): a deliberate, agreed exception to Bringhurst's "don't letterspace lowercase", for air in Geist. Don't add more; only display sizes are tightened (`--track-l`).
+- Text tracking is `--track-m: 0.02em` (≈0.5px on 23px; 0.0055em, ≈0.1px, on phones, up to 600px): a deliberate, agreed exception to Bringhurst's "don't letterspace lowercase", for air in Geist. Don't add more; only display sizes are tightened (`--track-l`).
 - Use typographic punctuation: curly quotes and apostrophes (’ “ ”), en dashes for ranges (May–Sep).
 - Keep `text-wrap: pretty` on paragraphs and `balance` on headings. Case study titles are body size like everything else, with my part in the project under it (`.cs-role`: Company, Role, Timeline lines, a step down at the caption size `--text-s` on ¾-line leading, in ink: size is its one change, ¾ of a line under the title), then three lines above the intro, `pretty` (not balance: lines run full and break by sense, phrases tied with no-break spaces in the source). The header is stacked: title, then the intro, at the reading width.
 
