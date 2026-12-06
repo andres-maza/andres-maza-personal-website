@@ -219,34 +219,39 @@
 .cs-flow-field { position: relative; height: calc(var(--unit) * 10); container-type: inline-size; overflow: hidden; background: var(--ko); }
 /* A plain browser window around the field, drawn in the loop's own materials: rounded corners, a
    title bar ¾ of a line tall with three knocked-out dots, a step towards the ink from the grey blocks
-   so the page can scroll under it. On the page's own white (desktop) a hairline of the same tone
-   marks its edge; on the quiet field (phones) it needs none. */
-.cs-flow-window { --chrome: var(--ink);   /* the window's bar and edge in ink: black on the light field, the dots knocked out */ box-shadow: 0 0 0 1px var(--chrome); background: var(--ko); border-radius: var(--u4); overflow: hidden; overflow: clip; }
+   so the page can scroll under it. An ink hairline marks its edge, on phones too. */
+.cs-flow-window { --chrome: var(--ink);   /* the window's bar and edge in ink: black on the light field, the dots knocked out */ position: relative; background: var(--ko); border-radius: var(--u4); overflow: hidden; overflow: clip; }
+.cs-flow-window::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--chrome); pointer-events: none; z-index: 4; }   /* the edge drawn inside, over the drawing: an outline reaching the window's foot meets it on the same line, never beside it */
 .cs-flow-bar { display: flex; align-items: center; gap: var(--u4); height: calc(var(--unit) * .75); padding: 0 var(--u2); background: var(--chrome); }
 .cs-flow-bar i { width: var(--u4); height: var(--u4); border-radius: 50%; background: var(--ko); }
-/* On phones the window sits in the quiet field, in a frame the shape of a recording's (5:3), and is
-   drawn smaller: its line (--unit) is 5/8 of the page's, so 15px for 24, with ½ and ¼ to match.
-   (Not zoom: Safari scales the cq units inside a zoomed box twice, squeezing the modals.) */
+/* Phones draw it as desktop does (the window straight on the page, with its ink hairline), only smaller:
+   its line (--unit) is 2/3 of the page's, so 16px for 24, with ½ and ¼ (8, 4) to match, and it keeps desktop's
+   shape: 1.28 times as wide as it is tall. (Not zoom: Safari scales the cq units inside a zoomed box twice.) */
 @media (max-width: 800px) {
-  .cs-flow-frame { --line: var(--unit); aspect-ratio: 5 / 3; display: grid; place-items: center; container-type: inline-size; background: color-mix(in srgb, var(--fg) 10%, var(--bg)); }
-  .cs-flow-frame > .cs-flow-window { --unit: calc(var(--line) * .625); --u2: calc(var(--unit) / 2); --u4: calc(var(--unit) / 4); width: 64cqw; box-shadow: none; }
+  .cs-flow-frame { --line: var(--unit); container-type: inline-size; }
+  .cs-flow-frame > .cs-flow-window { --unit: calc(var(--line) * 2 / 3); --u2: calc(var(--unit) / 2); --u4: calc(var(--unit) / 4); width: calc(var(--unit) * 13.75); max-width: 100%; }   /* 1.28 times its height (10¾ lines), as on desktop */
 }
 .cs-flow-field :where(b, i, span) { display: block; position: absolute; box-sizing: border-box; }
 .cs-flow-field b { height: var(--u2); margin-top: calc(var(--u4) / -2); background: var(--blk); transform-origin: left; }   /* text and inputs alike: ½ a line tall, centred on their line */
 .cs-flow-field .blk { left: 10cqw; right: 10cqw; height: calc(var(--unit) * 2.75); background: var(--blk); }
 .cs-flow-field b.cell { height: var(--u2); margin-top: calc(var(--u4) / -2); background: var(--blk); }
-.cs-flow-field .scrim { inset: 0; background: color-mix(in srgb, var(--ko) 70%, transparent); opacity: 0; z-index: 1; }
+.cs-flow-field .scrim { inset: 0; background: color-mix(in srgb, var(--ko) 35%, transparent); opacity: 0; z-index: 1; }   /* behind a modal the page fades, lightly, into the field */
 .cs-flow-field .modal { left: 15cqw; width: 70cqw; top: calc(var(--unit) * 1.75); height: calc(var(--unit) * 6.5); background: var(--blk); transform-origin: 50% 0; opacity: 0; z-index: 2; }
 .cs-flow-field b.ko { background: var(--ko); }
 .cs-flow-field b.ink, .cs-flow-field .sq.ink, .cs-flow-field .dot.ink { background: var(--ink); }
 .cs-flow-field b.mid, .cs-flow-field .sq.mid { background: var(--mid); }
 .cs-flow-field .q { inset: 0; }
-.cs-flow-field .err { inset: -1px; box-shadow: 0 0 0 1px var(--ink); opacity: 0; }
+.cs-flow-field .err { inset: 0; box-shadow: inset 0 0 0 1px var(--ink); opacity: 0; }   /* on the field's own 1px edge: an error bounces, it doesn't thicken */
 .cs-flow-field .sq { width: var(--u2); height: var(--u2); background: var(--blk); }
 .cs-flow-field .sq.ko, .cs-flow-field .dot.ko { background: var(--ko); }
 .cs-flow-field .dot { width: var(--u2); height: var(--u2); border-radius: 50%; }
 .cs-flow-field .tbl { inset: 0; box-shadow: inset 0 0 0 1px var(--blk); }
 .cs-flow-field .drawer { top: 0; bottom: 0; left: calc(100% / 3 + var(--unit) / 3); right: 0; background: var(--blk); transform: translateX(calc(100% + 2px)); z-index: 2; }
+/* Drawn in outline: every block, bar, modal and drawer is the field's own colour with a 1px ink line,
+   like the window's edge; ink marks stay solid, and the mid tone too (what's picked, what bounces). */
+.cs-flow-field :is(b, .blk, .modal, .sq, .drawer):not(.ink):not(.mid):not(.ko):not(.err):not(.scrim):not(.q):not(.tbl) { background: var(--ko); box-shadow: inset 0 0 0 1px var(--ink); }
+.cs-flow-field .tbl { box-shadow: inset 0 0 0 1px var(--ink); }
+.cs-flow-field :is(b, .sq, .dot).ko { box-shadow: inset 0 0 0 1px var(--ink); }   /* the knocked-out fields (a modal's inputs): the same colour as the modal now, so outlined to show */
 .cs-flow-field .cur { top: 0; left: 0; width: calc(var(--u2) * .9); height: calc(var(--u2) * 1.3); transform-origin: 0 0; filter: drop-shadow(0 0 1px var(--ko)); z-index: 3; opacity: 0; }
 .cs-flow-field .cur::before { content: ""; position: absolute; inset: 0; background: var(--ink); clip-path: polygon(0 0, 0 82%, 27% 63%, 45% 100%, 60% 93%, 43% 57%, 80% 57%); }
 @media (prefers-reduced-motion: no-preference) {
