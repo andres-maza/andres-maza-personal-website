@@ -410,17 +410,12 @@ a.work-row:focus-visible .work-title {   /* underlined on hover, as a link is */
   }
 
   .work-row {
-    grid-template-columns: 1fr auto var(--u2);
+    grid-template-columns: minmax(0, 1fr) auto;   /* phones: the title, and the company beside it in a column of its own */
+    align-items: start;                           /* level with the title's first line */
     row-gap: 0;
   }
 
-  .work-row .work-title {
-    grid-column: 1 / -1;
-  }
-
-  .work-row .work-meta {
-    grid-column: 1;
-  }
+  .work-row .work-year:empty { display: none; }
 
 }
 
