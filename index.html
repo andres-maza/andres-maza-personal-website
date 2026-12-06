@@ -46,7 +46,7 @@
     <section class="reel" aria-label="Selected work">
       <p class="reel-label">A selection of past and present work.</p>
       <div class="reel-frame" tabindex="0" aria-label="Work, scroll sideways">
-        <img src="images/betterment-1.webp" srcset="images/betterment-1-960.webp 960w, images/betterment-1-1280.webp 1280w, images/betterment-1.webp 1920w" sizes="(max-width: 800px) calc(100vw - 104px), 66vw" decoding="sync" alt="Betterment advisor platform" data-name="Betterment" />
+        <div class="reel-sky" data-name="Betterment"><canvas class="cs-sky" data-motion="mix" aria-hidden="true"></canvas><img src="images/betterment-screens.webp" srcset="images/betterment-screens-960.webp 960w, images/betterment-screens-1280.webp 1280w, images/betterment-screens.webp 1920w" sizes="(max-width: 800px) calc(100vw - 104px), 66vw" decoding="sync" alt="Betterment advisor platform: the model builder, and a household’s overview" /></div>
         <img src="images/vm-1.webp" srcset="images/vm-1-960.webp 960w, images/vm-1-1280.webp 1280w, images/vm-1.webp 1866w" sizes="(max-width: 800px) calc(100vw - 104px), 66vw" decoding="sync" alt="Vidmob" data-name="Vidmob" loading="lazy" />
         <img src="images/vm-3.webp" srcset="images/vm-3-960.webp 960w, images/vm-3-1280.webp 1280w, images/vm-3.webp 1866w" sizes="(max-width: 800px) calc(100vw - 104px), 66vw" decoding="sync" alt="Vidmob" data-name="Vidmob" loading="lazy" />
         <img src="images/vm-2.webp" srcset="images/vm-2-960.webp 960w, images/vm-2-1280.webp 1280w, images/vm-2.webp 1920w" sizes="(max-width: 800px) calc(100vw - 104px), 66vw" decoding="sync" alt="Vidmob" data-name="Vidmob" loading="lazy" />
@@ -69,6 +69,7 @@
   </div>
 
   <script src="carousel.js"></script>
+  <script src="sky.js"></script>   <!-- after the reel has made its copies, so each copy gets a sky of its own -->
   <script src="name.js"></script>
   <script>document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
 </body>

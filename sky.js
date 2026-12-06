@@ -176,7 +176,7 @@
       if (!scrolling) { scrolling = true; update(); }
       clearTimeout(scrollT);
       scrollT = setTimeout(function () { scrolling = false; update(); }, 150);
-    }, { passive: true });
+    }, { passive: true, capture: true });   // capture: a strip scrolling sideways (the homepage reel) holds it too
     function update() {
       var run = seen && !scrolling && !document.hidden && !still.matches;
       if (run && !raf) { last = 0; raf = requestAnimationFrame(frame); }

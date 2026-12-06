@@ -11,17 +11,18 @@
 // project of the slide at the front.
 (function () {
   const frame = document.querySelector('.reel-frame');
-  const originals = frame ? Array.from(frame.querySelectorAll('img')) : [];
+  const originals = frame ? Array.from(frame.children) : [];   // an image, or a frame (the sky and the image on it)
   const caption = document.querySelector('.reel .caption');
   const n = originals.length;
   if (!n) return;
 
+  const pics = function (el) { return el.tagName === 'IMG' ? [el] : Array.from(el.querySelectorAll('img')); };   // a slide's images
   // Copies before and after the originals.
   const copy = function () {
     return originals.map(function (img) {
       const c = img.cloneNode(true);
       c.setAttribute('aria-hidden', 'true');
-      c.alt = '';
+      pics(c).forEach(function (p) { p.alt = ''; });
       return c;
     });
   };
@@ -36,9 +37,9 @@
   // Off-screen slides load, and decode, once the page has, so a quick flick never meets an
   // empty one. (decoding="sync" in the page: never shown empty while decoding, either.)
   const loadAll = function () {
-    slides.forEach(function (img) { img.loading = 'eager'; });
-    originals.reduce(function (p, img) {
-      return p.then(function () { return img.decode && img.decode().catch(function () {}); });
+    slides.forEach(function (el) { pics(el).forEach(function (img) { img.loading = 'eager'; }); });
+    originals.reduce(function (p, el) {
+      return p.then(function () { return Promise.all(pics(el).map(function (img) { return img.decode && img.decode().catch(function () {}); })); });
     }, Promise.resolve());
   };
   if (document.readyState === 'complete') loadAll(); else addEventListener('load', loadAll);
@@ -224,7 +225,7 @@
       // jitters, so it takes half a line (--unit / 2) of travel.
       const slack = (parseFloat(getComputedStyle(frame).columnGap) || 28) / 2;
       if (gliding || !offAt) offAt = { x: e.clientX, y: e.clientY };
-      else if (Math.hypot(e.clientX - offAt.x, e.clientY - offAt.y) >= slack && slides.indexOf(e.target) > -1 && !e.target.classList.contains('is-front')) leanOff = false;
+      else if (Math.hypot(e.clientX - offAt.x, e.clientY - offAt.y) >= slack && slides.indexOf(e.target.closest('.reel-frame > *')) > -1 && !e.target.closest('.reel-frame > *').classList.contains('is-front')) leanOff = false;
     }
     lean();
   };
