@@ -4,7 +4,7 @@
 // Nothing is copied, so the page and the deck can't drift apart. The top row and the © line
 // stay put. Computers only: not on touch devices or narrow windows.
 //
-//   Start: the Present link, P, or a link ending in #present or #present-3 (after unlocking)
+//   Start: Cmd+Option+Shift+P (Ctrl+Alt+Shift+P), or a link ending in #present or #present-3 (after unlocking); the link shows only as Exit
 //   Move:  arrows, space, Page Up / Down (clickers), Home / End bring a panel to the left
 //          margin; scrolling and dragging are free
 //   Zoom:  click a picture, or Enter: it fills the window. Arrows step through the pictures
@@ -369,11 +369,16 @@
   if (document.fonts) document.fonts.ready.then(function () { if (on) refit(); });
 
   addEventListener('keydown', function (e) {
+    // Cmd+Option+Shift+P (Ctrl+Alt+Shift+P off a Mac) starts and ends presenting: a quiet shortcut,
+    // with no link on the page. e.code, since Option changes the letter e.key reports.
+    if (e.code === 'KeyP' && e.shiftKey && e.altKey && (e.metaKey || e.ctrlKey)) {
+      if (!able.matches || !panels.length) return;
+      e.preventDefault(); if (on) stop(); else start(inView()); return;
+    }
     if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     const k = e.key;
-    if (!on) { if ((k === 'p' || k === 'P') && panels.length) { e.preventDefault(); start(inView()); } return; }
+    if (!on) return;
     if (k === 'Escape') { e.preventDefault(); if (zoomed >= 0) zoom(-1); else stop(); return; }
-    if (k === 'p' || k === 'P') { e.preventDefault(); stop(); return; }
     if ((k === 'Enter' || k === ' ') && e.target.closest && e.target.closest('a, button')) return;   // a focused link or button (a recording's player)
     if (k === 'Enter') {
       const f = panels[nearest()].matches('.cs-media') ? panels[nearest()] : panels[nearest()].querySelector('.cs-media');

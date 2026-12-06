@@ -1009,7 +1009,7 @@
    Computers only, so the Present link is hidden on touch devices and narrow windows. */
 .cs-present-link, .cs-present-count { display: none; }
 .is-presenting .topbar [aria-label="Site"] > a:not(.cs-present-link) { display: none; }   /* presenting, the site nav keeps only Exit */
-@media (min-width: 801px) and (hover: hover) and (pointer: fine) { .cs-present-link { display: inline; } }
+@media (min-width: 801px) and (hover: hover) and (pointer: fine) { .is-presenting .cs-present-link { display: inline; } }   /* no Present link: it starts from a shortcut; while presenting it is Exit */
 @media (min-width: 1800px) and (min-height: 900px) {
   .is-presenting { --text-m: 29px; --lh-m: calc(36 / 29); }
 }

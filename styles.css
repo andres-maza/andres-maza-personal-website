@@ -19,9 +19,9 @@
      Desktop 14 · 23 · 37   Phone 13 · 20 · 32 */
   --ratio: 1.618;
   --font: 'Geist', 'Helvetica Neue', Arial, sans-serif;   /* one family for everything */
-  --text-m: 23px;   /* everything you read, including labels */
-  --lh-m: calc(28 / 23);   /* 28px (≈1.22): the unit; splits into whole 7 · 14 · 28 · 56 */
-  --track-m: 0.02em;   /* ≈0.5px: a touch of air for Geist at text sizes (a deliberate exception to Bringhurst's 'don't letterspace lowercase') */
+  --text-m: 24px;   /* everything you read, including labels */
+  --lh-m: calc(30 / 24);   /* 30px (1.25): the unit; splits into 15 · 30 · 60 (a quarter is 7.5, the one agreed half pixel) */
+  --track-m: 0.01em;   /* ≈0.24px on 24px: a touch of air for Geist at text sizes (a deliberate exception to Bringhurst's 'don't letterspace lowercase') */
   --text-l: round(calc(var(--text-m) * var(--ratio)), 1px);   /* one step up: 37 / 32 */
   --lh-l: 1.02;
   --track-l: -0.025em;                     /* display sizes can take tightening */
