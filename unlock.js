@@ -80,10 +80,11 @@
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    if (!input.value) return;
+    const typed = input.value.trim();   // a shared phrase, shown as typed: stray spaces (from a copied PDF) don’t count
+    if (!typed) return;
     button.disabled = true;
     error.textContent = '';
-    const ok = await attempt(input.value);
+    const ok = await attempt(typed);
     if (!ok) {
       button.disabled = false;
       error.textContent = 'That password didn’t work. Try again?';

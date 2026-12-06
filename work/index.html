@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@350..400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,400;1,400&family=Instrument+Serif:ital@0;1&family=Pixelify+Sans&text=AaNnDdRrEeSs4%40%CE%9B%D0%98%C5%8B%C3%B0%C3%90%D0%AF%CA%803%C9%99%E2%82%AC5%24%CA%83&display=swap" />
-  <link rel="stylesheet" href="../styles.css?v=811748df" />
+  <link rel="stylesheet" href="../styles.css?v=bba3a44c" />
   <link rel="stylesheet" href="../case-study.css?v=ec4f8059" />
   <!-- Password remembered on this device, or opened from a share link (#k=…): keep the lock screen hidden while unlock.js opens the page -->
   <script>try { if (localStorage.getItem('cs-pass') || sessionStorage.getItem('cs-pass') || /^#(?:.*&)?k=/.test(location.hash)) document.documentElement.classList.add('cs-unlocking'); } catch (e) {}</script>
@@ -32,7 +32,7 @@
         <h1 class="visually-hidden">Case studies</h1>
         <p>The work here isn’t public yet, so it’s password protected. If&nbsp;I’ve sent you my résumé, the password is on&nbsp;it. Otherwise, email <a href="mailto:hello@andresmaza.com">hello@andresmaza.com</a>.</p>
         <div class="cs-lock-field">
-          <input type="password" name="password" placeholder="Password" aria-label="Password" autofocus />
+          <input type="text" name="access" placeholder="Password" aria-label="Password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus />
           <button type="submit">Unlock →</button>
         </div>
         <p class="cs-lock-error" role="alert"></p>
@@ -47,8 +47,8 @@
       </nav>
     </footer>
   </div>
-  <script type="application/json" id="cs-payload">{"salt":"ICWDKp/h/dH3npuVuwMfXQ==","iv":"mHsp8ONZjiSxqeNK","iterations":600000,"data":"2p36ZMUy2zxhae1KlvxIERJK86eHD5bHNP9Xa8r7qwM6DxXaOFMQqIKCUhKHytJQ+E5U5wEYnkom4RFfDe8y9RMBtY2RAZawqJdcIZ1q3M1iYYimg+ktaF8jACQcuxSz4Raq1K2QKg8+gCpRKofBnx8WV01CCUYUJBYqHMu0j4DrmYHN2A/13jTMRZ+hQrjr9YYxFV/reGvNR18F6scqHcBsoB02fidDMPJHqsLR6RVpXAVZbtFCRSPAvPH5xGLELyyZBZ4UsbjZHENVVc/NbCIzEkdUldNxVfDYiuHhg5L5AmuPaDZgSIBb30BCe4xgLOnRvBsr0yyiZ4eHsWFcIobfyclTPHFsBZ61GMPrAX45NgKD/T0mTjASJzntcyr/GcU/4eS/4SdtikRFTLJ/kApo8pnyLTZdW6FVLAUz/HcZuwFa1Vwom6u4/XTEkvmBaBmLeM+cXfTOoS+MDF2CV3ptkuPHC5U8vorBv0B6PE6dNtmyiuEtytFpEPMs+dxurhfpmRGIh780V3dUm85cTIqijQbw6wL5hGEbqudBHEdz7mNVD7zcGoHecmf6tvM9SAzIYb6dHBSsuxeYtOJcCgRO7LegHeBlYE9MgJjQEtpmNzMkpW7IPNx0Um07f6spd9xmxQc2/EpnhwhDK0QZKaJM2+GviwXEGeKXtNNCk27JQLDYYkUF9jAzLWDm5VyTx7L8UIPUUGCJTWD+VUsv40dden1GVp81a+llEJ2SWgnYN2Ery+/jgRdU2bxl/MoE12Nc5eILiI9TJDgNk2KCtmbmJdeq5OXbkRcD+Meho0T8C3M+Ue1GCt9cAgV41wYmm873qwqKDf8c8FMHw8uFx7cKSQnr8V3B27VJ04t6F6nJAJT4FtylIwpzT1mM9KCQRbpvE1EO0eq2aT23yharRJD/tP/3usJAQi5OcZSrLd4wsIfsuDX/k/AezErB0eTTD5AWeVL88L9FyaZR+wb+xiD3"}</script>
-  <script src="../unlock.js?v=91747908"></script>
+  <script type="application/json" id="cs-payload">{"salt":"KuBk92PpAsW/8Hwe/+3TAA==","iv":"7nCAUZx6UgRE5VTX","iterations":600000,"data":"ZJqghQb7l7vwuwPpbg/oLyaSMPHDiAGmBrq3hymnYFVZi1BHNQYKv/Zo4eGeRwe09QDoq9IMGzWfLl+BeR1a2ZIpEc3Ap1JU0/eeUiNTuFrpkcAyC7bwYEr6F9Jd6Uk8O1wTPS3Bdfpi2rUaCzIJxexGTygK5FDh93A1O5TAHfTgp/oy0kbq8wIIRdV0hr3juuzkj5QXWgktxVFX+QSvd5IOCKprC7fqAZP/sxJ9sd76PHH2AErpHBDGC5gd8bTFxZBk+fliB8d1o20EVQYDpEX0LK4bvYtooy61EEwWZXzf8Y8hNyr1iR7QueiRZXVh6+sXn/94aqUqtkELWrVA72LPVwElY35JeRyiCyFCXlbITZNr3YlzbSlJPLgwZWOJZMXlFXxcQW0GVzXusDjfaRwx3PbeajTVAm8w6e/7HMQMzeV55uoSwNjo3MAdJtMCZZ4rr7/qPtM7Yp2BKMXKk8tVfDXqPwn51CwtCXtTafO1BICRpsTXfKdWU58WulLggkSW2bdBTe+GXI3d6ndmwIeNDC7zI7GCC+xhB+O2F7gG8897NsVNVq5dK6DFhQCCckIHIeLGjOvpA/MzEwNDugvpuRUKQgvqJDAhz4CrVK9tmTN3+r2x4UBOg0KVGVdzOkkyJIVh1STirauDCo3MicCv5FLgsDb7X/SSkSSQkOw79qMMfdF5S3dABq+r9KtU62kzQ5eMKfv3XJpNpcaicCtEELpaWTJnwF4eB1Hx+o83h9b5O8ksSGDMTS/qDaF/3/5GwxxhBi73qJJH8qTuUsHJZeHr95kHcs9oivbnJsMFXV0AQ2Ieju1smOdpKPSdyC/QTYM4hsSbP10hJBxXW1CRsK3B902LhsBu3sQr+gn78VwqmqcXaALU6tTKfE5+tupGMSRhJCjcHIO+3p9mUQiaLPQ9BmnbcEdFhR1xkRFAE9YutSLEz+qHHKLRVyuR3BtvMKo1Mgx75fGg1GjEqdmR"}</script>
+  <script src="../unlock.js?v=0001d1cd"></script>
   <script src="../present.js?v=e11aec13"></script>
   <script src="../name.js?v=6fd77d96"></script>
   <script src="../work.js?v=d9bde2e2"></script>

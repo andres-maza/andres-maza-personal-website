@@ -200,7 +200,9 @@ mark {
 .topbar .navlinks + .navlinks { margin-left: auto; }   /* a second group goes right; a lone group stays left */
 /* Icons beside text are drawn with a 2px line whatever their size, close to the text’s stems. */
 .work-lock svg * { stroke-width: 2px; vector-effect: non-scaling-stroke; }
-.navlinks a { color: var(--fg); }   /* in ink, as every link (the underline thickens on hover) */
+.navlinks a { color: var(--fg); }
+.topbar a, .contact .navlinks a { opacity: var(--muted); transition: opacity 0.2s ease; }   /* the top row (and the list’s contact links in its © line) in grey, so where you are stands out: */
+.topbar a:hover, .topbar a:focus-visible, .topbar a[aria-current="page"], .contact .navlinks a:hover, .contact .navlinks a:focus-visible { opacity: 1; }   /* the current page, and the one under the pointer, in ink */
 
 /* Work: a strip of slides. Each slide is 4 of the 6 columns (one wider than the bio),
    starting at column 1; the strip runs past both gutters to the window's edges, so the
@@ -410,12 +412,18 @@ a.work-row:focus-visible .work-title {   /* underlined on hover, as a link is */
   }
 
   .work-row {
-    grid-template-columns: minmax(0, 1fr) auto;   /* phones: the title, and the company beside it in a column of its own */
-    align-items: start;                           /* level with the title's first line */
+    grid-template-columns: 1fr auto var(--u2);
     row-gap: 0;
   }
 
-  .work-row .work-year:empty { display: none; }
+  .work-row .work-title {
+    grid-column: 1 / -1;
+  }
+
+  .work-row .work-meta {
+    grid-column: 1;
+    margin-top: var(--u4);   /* phones: the company under the title, a quarter line apart */
+  }
 
 }
 

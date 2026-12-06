@@ -167,7 +167,7 @@ const shell = ({ title, description, payload, base, up, lockText, current, tease
         <h1${teaser || current ? ' class="visually-hidden"' : ''}>${escapeHtml(title)}</h1>
         <p>${lockText} If&nbsp;I’ve sent you my résumé, the password is on&nbsp;it. Otherwise, email <a href="mailto:hello@andresmaza.com">hello@andresmaza.com</a>.</p>
         <div class="cs-lock-field">
-          <input type="password" name="password" placeholder="Password" aria-label="Password"${teaser ? '' : ' autofocus'} />
+          <input type="text" name="access" placeholder="Password" aria-label="Password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"${teaser ? '' : ' autofocus'} />
           <button type="submit">Unlock →</button>
         </div>
         <p class="cs-lock-error" role="alert"></p>
