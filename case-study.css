@@ -1135,6 +1135,7 @@
 .topbar > .nav-home + .navlinks { margin-left: auto; }
 /* ── Footer: © and the name (home), then the contact links, one line apart as between links, one baseline ── */
 .home > .cs-frame + .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--unit); }
+@media (max-width: 800px) { .home > .cs-frame + .contact { column-gap: var(--u2); } }   /* as the contact links are spaced there, so the name and links keep one gap */
 
 /* ── Lock screen ── */
 /* ── Lock screen (the shell from scripts/build-private.mjs) ──
