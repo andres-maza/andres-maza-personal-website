@@ -98,7 +98,7 @@
     }, ms);
   };
   // The snap's glide: eased in and out, gentle at both ends (the strip is at rest when it starts),
-  // longer for longer ways (0.5–0.9s). Any hand on the strip stops it at once.
+  // longer for longer ways (0.7–1.1s). Any hand on the strip stops it at once.
   let snapAnim = null;
   const cancelSnap = function () { if (snapAnim) { cancelAnimationFrame(snapAnim); snapAnim = null; frame.style.scrollBehavior = ''; } };
   const snapTo = function (i) {
@@ -106,11 +106,11 @@
     const from = frame.scrollLeft, dist = i * step() - from;
     goal = i; gliding = true;
     if (still.matches) { jump(from + dist); return; }
-    const dur = Math.min(900, 500 + Math.abs(dist) * 0.6), t0 = performance.now();
+    const dur = Math.min(1100, 700 + Math.abs(dist) * 0.6), t0 = performance.now();
     frame.style.scrollBehavior = 'auto';
     const tick = function (now) {
       const p = Math.min(1, (now - t0) / dur);
-      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // cubic in-out
+      const e = p < 0.5 ? 16 * Math.pow(p, 5) : 1 - Math.pow(-2 * p + 2, 5) / 2;   // quintic in-out: long, soft ends
       frame.scrollLeft = from + dist * e;
       if (p < 1) snapAnim = requestAnimationFrame(tick); else { snapAnim = null; frame.style.scrollBehavior = ''; }
     };
