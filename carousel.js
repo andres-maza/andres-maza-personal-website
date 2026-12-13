@@ -92,16 +92,35 @@
       // Snap: a hand scroll, drag or swipe that stops between slides eases on to the nearest one, so a
       // slide always rests in the ring (CSS scroll snapping would fight the loop's quiet jumps).
       const off = frame.scrollLeft - index() * step();
-      if (Math.abs(off) > 1) { go(index()); return; }
+      if (Math.abs(off) > 1) { snapTo(index()); return; }
       recentre();
       if (frame.classList.contains('is-moving')) frame.classList.remove('is-moving');
     }, ms);
   };
-  frame.addEventListener('touchstart', function () { touching = touch = true; gliding = false; }, { passive: true });
+  // The snap's glide: eased in and out, gentle at both ends (the strip is at rest when it starts),
+  // longer for longer ways (0.5–0.9s). Any hand on the strip stops it at once.
+  let snapAnim = null;
+  const cancelSnap = function () { if (snapAnim) { cancelAnimationFrame(snapAnim); snapAnim = null; frame.style.scrollBehavior = ''; } };
+  const snapTo = function (i) {
+    cancelSnap();
+    const from = frame.scrollLeft, dist = i * step() - from;
+    goal = i; gliding = true;
+    if (still.matches) { jump(from + dist); return; }
+    const dur = Math.min(900, 500 + Math.abs(dist) * 0.6), t0 = performance.now();
+    frame.style.scrollBehavior = 'auto';
+    const tick = function (now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // cubic in-out
+      frame.scrollLeft = from + dist * e;
+      if (p < 1) snapAnim = requestAnimationFrame(tick); else { snapAnim = null; frame.style.scrollBehavior = ''; }
+    };
+    snapAnim = requestAnimationFrame(tick);
+  };
+  frame.addEventListener('touchstart', function () { cancelSnap(); touching = touch = true; gliding = false; }, { passive: true });
   ['touchend', 'touchcancel'].forEach(function (t) {
     frame.addEventListener(t, function (e) { touching = e.touches.length > 0; restIn(REST); }, { passive: true });
   });
-  frame.addEventListener('wheel', function () { touch = false; gliding = false; }, { passive: true });
+  frame.addEventListener('wheel', function () { cancelSnap(); touch = false; gliding = false; }, { passive: true });
   // A long wheel scroll or drag may reach the end of the runway without resting. (A touch
   // flick or a glide is left alone.)
   const runway = function () {
@@ -116,6 +135,7 @@
   let leanOff = false;   // after a step the strip lands square: and stays put while the mouse is at that edge of it (moving onto another slide, to the middle or away brings the lean back)
   // The slide comes into the ring, which never moves.
   const go = function (i) {
+    cancelSnap();
     move(i);
   };
   const move = function (i) {
@@ -176,6 +196,7 @@
   };
   frame.addEventListener('dragstart', function (e) { e.preventDefault(); });   // never pick up the image itself
   frame.addEventListener('pointerdown', function (e) {
+    cancelSnap();
     dragged = false;
     stopCoast();
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
