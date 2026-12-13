@@ -227,7 +227,7 @@ mark {
 .reel-frame > * {
   flex: 0 0 var(--slide);
   width: var(--slide);
-  aspect-ratio: 5 / 3;
+  height: round(up, calc(var(--slide) / var(--ratio)), var(--unit));   /* a golden rectangle (the type scale’s ratio), its height up to the next whole line */
   object-fit: cover;
   display: block;
   border-radius: 0;   /* square corners (the images are cropped clear of their old rounded corners) */
