@@ -278,48 +278,41 @@
     }
   });
 
-  // The ring: it holds still where it is while the strip slides under it; once the next slide is
-  // more than halfway in (the moment the caption changes), it slides over to frame that one and
-  // travels with it until the strip comes to rest, then holds still again.
+  // The ring: it frames the slide at the front. Scrolling by hand it follows the scroll (below);
+  // stepping (Previous / Next, a click, the keys) it holds still and the slide comes into it.
   const ring = ringEl;
-  let stepNow = step(), ringIdx = null, following = false, ringX = 0, glide = null, stepping = false;
-  const GLIDE = 800, OVER = 0.75;   // ms, eased in and out; how far the next slide comes in before the ring goes to it
+  let stepNow = step(), ringX = 0, glide = null, stepping = false;
+  const GLIDE = 800, OVER = 0.75;   // ms, the ring's ease to a landing; by three quarters of the way, the ring is on the next slide
   const ease = function (p) { return p < 0.5 ? 16 * Math.pow(p, 5) : 1 - Math.pow(-2 * p + 2, 5) / 2; };   // quintic in-out: lingers, swoops, settles slowly; no overshoot
-  const slideX = function (f) { return f * stepNow - frame.scrollLeft; };   // where strip slide f is, from the margin
   const setRing = function () { ring.style.transform = 'translateX(' + ringX.toFixed(1) + 'px)'; };
-  const glideStep = function (now) {   // from where the ring was to where its slide is now (the slide may be moving)
+  const glideStep = function (now) {   // eased in and out, to a fixed place
     const p = Math.min(1, (now - glide.start) / (still.matches ? 1 : glide.dur || GLIDE));
-    if (glide.to != null) ringX = glide.from + (glide.to - glide.from) * ease(p);   // to a fixed place
-    else ringX = slideX(ringIdx) + glide.off * (1 - ease(p));   // onto a slide: stuck to it at once, the gap between them easing away, so it never chases
+    ringX = glide.from + (glide.to - glide.from) * ease(p);   // to the landing
     setRing();
     if (p < 1) requestAnimationFrame(glideStep); else glide = null;
   };
   const placeRing = function () {
     if (!ring) return;
-    const pos = frame.scrollLeft / stepNow;     // in slides, along the strip
-    if (stepping || ringIdx === null) { ringIdx = Math.round(pos); return; }   // stepping (Next, a click): easing to the landing, or already there
-    if (Math.abs(pos - ringIdx) > n / 2) ringIdx += Math.round((pos - ringIdx) / n) * n;   // the strip's quiet jump between sets
-    let moved = false;
-    while (pos - ringIdx > OVER) { ringIdx++; moved = true; }     // the next slide three quarters in: the ring goes to it
-    while (ringIdx - pos > OVER) { ringIdx--; moved = true; }     // or the one before, scrolling back
-    if (moved) {
-      following = true;
-      const off = ringX - slideX(ringIdx);
-      if (!glide) { glide = { off: off, start: performance.now() }; requestAnimationFrame(glideStep); }
-      else glide.off = off, glide.start = performance.now(), glide.to = null, glide.dur = 0;   // already gliding: on to the newer one, from here
-    }
-    if (following && !glide) { ringX = slideX(ringIdx); setRing(); }
+    if (stepping || glide) return;   // stepping (Next, a click, the keys): the ring holds still, or eases to the landing
+    // Scrolling by hand: the ring follows the scroll, a function of it alone (so it never moves by itself,
+    // turns back with the hand, and stays wherever the strip stops). For the first quarter of the way to
+    // the next slide it holds still; from a quarter to three quarters it drifts out to meet that slide,
+    // eased; from there on it is on the slide, riding it in.
+    const pos = frame.scrollLeft / stepNow, f = pos - Math.floor(pos);
+    const t = Math.min(1, Math.max(0, (f - (1 - OVER)) / (2 * OVER - 1)));
+    ringX = stepNow * ease(t) * (1 - f);
+    setRing();
   };
-  ringRest = function () { following = false; stepping = false; };
+  ringRest = function () { stepping = false; };
   ringTo = function (x) {   // ease to a fixed place (where a stepped slide will land), and hold there until the strip rests
     if (!ring) return;
-    following = false; stepping = true;
+    stepping = true;
     if (Math.abs(ringX - x) < 0.5 && !glide) return;   // already there
     const running = !!glide;
     glide = { from: ringX, to: x, start: performance.now() };
     if (!running) requestAnimationFrame(glideStep);
-  };   // at rest it stays where it is (on the slide it followed, or where it held)
-  const ringSnap = function () { if (!ring) return; following = false; ringIdx = index(); ringX = slideX(ringIdx); ring.style.transform = 'translateX(' + ringX.toFixed(1) + 'px)'; };   // onto the front slide (load, resize)
+  };
+  const ringSnap = function () { if (!ring) return; stepping = false; glide = null; placeRing(); };   // where the scroll puts it (load, resize)
 
   let queued = false;
   frame.addEventListener('scroll', function () {
