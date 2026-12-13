@@ -12,7 +12,8 @@
 // down). Screen readers get the plain name. The favicon's "A" scrambles along with it
 // (see favicon below). Off for reduced motion.
 (function () {
-  const names = Array.from(document.querySelectorAll('[data-scramble]'));
+  const SCRAMBLE = false;   // off for now: the name is plain text (the favicon is still drawn below). true brings the scramble back.
+  const names = SCRAMBLE ? Array.from(document.querySelectorAll('[data-scramble]')) : [];
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const STYLES = [
@@ -271,6 +272,7 @@
   const movers = names.map(scrambler);
   const icon = favicon();
   if (icon) movers.push(icon);
+  if (!movers.length) return;   // nothing moves: no listeners
   const moved = function (d, scrolling) { movers.forEach(function (m) { m(d, scrolling); }); };
 
   let lx = null, ly = null, lastScroll = scrollY;
