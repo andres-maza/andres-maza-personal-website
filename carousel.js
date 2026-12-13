@@ -16,8 +16,6 @@
   const n = originals.length;
   if (!n) return;
 
-  const ringEl = document.querySelector('.reel-ring');   // the ring, fixed where the front slide rests, leaning with it
-  const leanTo = function (v) { frame.style.setProperty('--lean', v); if (ringEl) ringEl.style.translate = v; };
   const pics = function (el) { return el.tagName === 'IMG' ? [el] : Array.from(el.querySelectorAll('img')); };   // a slide's images
   // Copies before and after the originals.
   const copy = function () {
@@ -94,7 +92,6 @@
       const off = frame.scrollLeft - index() * step();
       if (Math.abs(off) > 1) { snapTo(index()); return; }
       recentre();
-      if (frame.classList.contains('is-moving')) frame.classList.remove('is-moving');
     }, ms);
   };
   // The snap's glide: eased in and out, gentle at both ends (the strip is at rest when it starts),
@@ -131,7 +128,6 @@
   };
 
   // Bring strip slide i (any copy) to the front, smoothly.
-  let leanOff = false, offOn;   // after a step the strip lands square and stays put while the mouse stays on the slide it landed on (offOn); leaving that slide, the middle of the front one or the strip brings the lean back
   // The slide comes into the ring, which never moves.
   const go = function (i) {
     cancelSnap();
@@ -139,8 +135,6 @@
   };
   const move = function (i) {
     stopCoast();
-    leanOff = true; offOn = undefined;
-    lean();
     const s = step();
     if (i < 0 || i * s > frame.scrollWidth - frame.clientWidth) {   // off the runway (a long run of presses without a pause)
       goal = HOME + ((i % n) + n) % n;
@@ -221,7 +215,6 @@
     press = null;
     frame.classList.remove('is-dragging');
     if (dragged && e.type === 'pointerup' && e.timeStamp - p.t < 80 && !still.matches) coast(p.v);
-    lean();
   };
   frame.addEventListener('pointerup', release);
   frame.addEventListener('pointercancel', release);
@@ -230,44 +223,22 @@
     if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
   }, true);
 
-  // A leaning strip can slide the gap between two slides under the pointer: a click there
-  // steps the way it leans.
+  // A click in the gap between two slides steps the way of the side it's on.
   frame.addEventListener('click', function (e) {
     if (e.target === frame) by(sideOf(slides[index()], e.clientX));
   });
 
-  // Leaning: as a mouse nears either side of the place where the front slide rests, the
-  // strip drifts up to two lines (--unit × 2) that way (so on the left a sliver of the
-  // slide before shows). The zones are fixed in the window, not tied to the moving slides,
-  // so scrolling by hand never changes the lean, and it holds still during a drag. Off for touch and reduced motion.
+  // Arrow cursors near the front slide's edges (its halves step back and on), a hand in the middle.
+  // (The strip once leaned towards the edge the mouse was near: dropped, it read as fidgety.)
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let pointerX = null;
-  const lean = function () {
-    if (press && dragged) return;
-    const img = slides[index()];
-    if (pointerX === null || still.matches || !img) { leanOff = false; leanTo('0px'); return; }
-    const t = (pointerX - frame.getBoundingClientRect().left - parseFloat(getComputedStyle(frame).paddingLeft)) / img.offsetWidth;   // 0 and 1: the resting slide's edges
-    const unit = 2 * (parseFloat(getComputedStyle(frame).lineHeight) || 28);   // leans up to two lines (a line of text is one --unit)
-    let k = 0;
-    if (t < 0.25) k = Math.min(1, (0.25 - t) / 0.25);     // left quarter: lean back
-    else if (t > 0.75) k = -Math.min(1, (t - 0.75) / 0.25);   // right quarter and beyond: lean on
-    if (k === 0) leanOff = false;
-    leanTo((leanOff ? 0 : k * unit).toFixed(1) + 'px');
-    frame.dataset.side = k === 0 ? '' : sideOf(img, pointerX) < 0 ? 'prev' : 'next';   // arrow cursors near the edges, a hand in the middle
-  };
-  const track = function (e) {
-    if (e.pointerType !== 'mouse') return;
-    pointerX = e.clientX;
-    if (leanOff) {   // after a step: off while the pointer stays on the slide it was on when the strip landed
-      const el = e.target.closest('.reel-frame > *');
-      if (gliding || offOn === undefined) offOn = el;   // (where it is when the strip lands)
-      else if (el !== offOn) leanOff = false;           // off that slide: into a gap, onto another, so re-entering one leans again
-    }
-    lean();
-  };
-  frame.addEventListener('pointermove', track);
-  frame.addEventListener('pointerdown', track);
-  frame.addEventListener('pointerleave', function () { pointerX = null; lean(); });
+  frame.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || (press && dragged)) return;
+    const img = slides[index()]; if (!img) return;
+    const t = (e.clientX - frame.getBoundingClientRect().left - parseFloat(getComputedStyle(frame).paddingLeft)) / img.offsetWidth;
+    const side = t < 0.25 ? 'prev' : t > 0.75 ? 'next' : '';
+    if (frame.dataset.side !== side) frame.dataset.side = side;
+  });
+  frame.addEventListener('pointerleave', function () { if (frame.dataset.side) frame.dataset.side = ''; });
   // The keyboard: a slide that takes focus (Tab) comes to the front; the arrows step on or back,
   // and focus goes with them. (A click focuses too, but the click itself does the moving.)
   frame.addEventListener('focusin', function (e) {
@@ -298,11 +269,10 @@
 
   let queued = false;
   frame.addEventListener('scroll', function () {
-    if (!frame.classList.contains('is-moving')) frame.classList.add('is-moving');   // moving: the ring fades out
     restIn(REST);
     if (queued) return;
     queued = true;
-    requestAnimationFrame(function () { queued = false; runway(); label(); lean(); });
+    requestAnimationFrame(function () { queued = false; runway(); label(); });
   }, { passive: true });
   addEventListener('resize', function () { jump(front * step()); });   // keep the front slide in place
 

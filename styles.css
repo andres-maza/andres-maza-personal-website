@@ -237,9 +237,7 @@ mark {
   width: var(--slide-w); height: var(--slide-h);
   border-radius: var(--unit);
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
-  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);   /* and leaning with it, as the slides do */
 }
-@media (prefers-reduced-motion: reduce) { .reel-ring { transition: none; } }
 @supports (corner-shape: squircle) { .reel-ring { corner-shape: squircle; border-radius: calc(var(--unit) * 2); } }
 .reel-frame > * {
   flex: 0 0 var(--slide-w);
@@ -258,8 +256,7 @@ mark {
   .reel-frame > * { corner-shape: squircle; border-radius: calc(var(--unit) * 2); }
 }
 .reel-frame > * {
-  transform: translateX(var(--lean, 0px));                /* leans towards the edge the mouse is near (carousel.js) */
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;   /* the lean, and the focus ring fading */
+  transition: box-shadow 0.3s ease;
 }
 .reel-frame > * { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 .reel-frame > *.is-front { cursor: grab; }   /* drag the strip by hand (carousel.js) */
