@@ -176,7 +176,7 @@
     return moved;
   };
 
-  // The favicon: a condensed serif "A" (Instrument Serif), black on a block of the site's grey, scrambling with
+  // The favicon: a condensed serif "A" (Instrument Serif), black on a block of the site's white field, scrambling with
   // the name through the "A"'s forms and faces (on load and as the pointer moves; it holds still while anything
   // scrolls) and settling back to the serif "A". Drawn on a canvas and swapped into the tab's icon. Browsers that ignore
   // icon changes (Safari) keep the static one from the page's <link>.
@@ -194,7 +194,7 @@
       const key = style + text;
       if (frames.has(key)) return frames.get(key);
       const st = STYLES[style];
-      ctx.fillStyle = '#D6D8D9';   // the site's grey
+      ctx.fillStyle = '#F8F8F6';   // the site's field (just off white)
       ctx.fillRect(0, 0, S, S);
       ctx.fillStyle = '#000';
       ctx.font = (st.italic ? 'italic ' : '') + '400 ' + S * 0.9 + 'px ' + st.family;

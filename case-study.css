@@ -29,11 +29,11 @@
 /* ── Header ── */
 .cs-header { margin-bottom: calc(var(--unit) * 2); }
 :root:not(.is-presenting) .cs > .cs-header:first-child { margin-top: var(--unit); }   /* two lines below the top row; presenting keeps one */
-:root:not(.is-presenting) .cs > .cs-header:has(+ .cs-hero) { margin-bottom: calc(var(--unit) * 3); }   /* three lines from the intro to the hero, as from words to every other picture */
+:root:not(.is-presenting) .cs > .cs-header:has(+ .cs-hero) { margin-bottom: calc(var(--unit) * 4); }   /* four lines from the intro to the hero, as from the homepage's bio to its reel (two on phones) */
 /* The title keeps to the reading column and wraps like the text below (pretty, not balanced). */
 /* The title: one step up the scale (37 / 32 on phones), display tracking, a line and a half of leading so it keeps to the half-line grid. */
 .cs-title { font: inherit; text-wrap: pretty; }   /* body size, like everything else: the header’s place on the page, and the lines under it, set it apart */
-.cs-role { font-size: var(--text-s); line-height: calc(var(--unit) * 0.75); margin-top: calc(var(--unit) * 0.75); }   /* my part in the project, a step down the scale (14 / 13) on ¾-line leading (21 / 18), in ink like all body text (one change at a time: size, not colour too), ¾ of a line under the title (21 / 18) */
+.cs-role { font-size: var(--text-s); line-height: round(down, calc(var(--unit) * 7 / 8), 1px); margin-top: var(--u2); }   /* my part in the project, a step down the scale (14 / 13), on ⅞ of a line (24 / 21: between ¾, too tight, and a full line, too loose), in ink like all body text (one change at a time: size, not colour too), half a line under the title (its leading adds the rest) */
 .cs-kicker { opacity: var(--muted); }
 .cs-summary { margin-top: calc(var(--unit) * 3); }   /* three lines below the title (its larger size sets it apart too) */
 .cs-summary + .cs-summary { margin-top: var(--unit); }   /* one blank line between paragraphs, as on the homepage */
@@ -61,7 +61,7 @@
 /* A chapter that ends on a picture (the before / now loop): two lines below its text, as any chapter's
    first picture, and three above the next step, as between any two pictures. */
 .cs-chapter > .cs-flow { margin-top: calc(var(--unit) * 3); }   /* three lines in from the words, as before any picture */
-.cs-chapter:has(> .cs-flow:last-child) { margin-bottom: calc(var(--unit) * 2); }
+.cs-chapter:has(> .cs-flow:last-child) { margin-bottom: var(--unit); }   /* the loop straight into the next picture: one line, as any two pictures in a row */
 /* The paragraph that sets the stage, under the hero: all ink. */
 .cs-stage { margin-bottom: calc(var(--unit) * 2); }   /* the overview sits above the hero, two lines as the header does */
 .cs-chapter[id] { scroll-margin-top: calc(var(--unit) * 2); }
@@ -96,7 +96,7 @@
 .cs-hero {
   position: relative; aspect-ratio: 2 / 1; overflow: hidden; overflow: clip;   /* clip: nothing can scroll the window below the frame up into view */
   isolation: isolate; container-type: inline-size;
-  background: linear-gradient(180deg, #3673E3 0%, #A3C9F5 75%);   /* the sky's blue, as sky.js draws it */
+  background: linear-gradient(0deg, #9DBDF0 0%, #DCE9FB 75%);   /* the sky's blue, as sky.js draws it: the homepage Betterment slide's soft blue, pale at the top, deepening to the foot */
 }
 .cs-sky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 /* Only the sky is loud: any other frame (the recordings) sits on a quiet field mixed from the page's
@@ -158,7 +158,7 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 0 0 1px rgb(0 0 0 / .08);   /* its bright edge and a hairline: no shadow */
 }
 :root:not(.is-presenting) .cs-step .cs-hero:has(video.cs-loop, .cs-shot) .cs-window::before { background: rgb(255 255 255 / .95); box-shadow: calc(var(--dot) * 1.7) 0 rgb(255 255 255 / .95), calc(var(--dot) * 3.4) 0 rgb(255 255 255 / .95); }   /* the dots bright on the tinted glass */
-:root:not(.is-presenting) .cs-step .cs-hero:has(video.cs-loop, .cs-shot)::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 1px solid var(--fg); border-radius: inherit; pointer-events: none; }   /* on the page a recording's frame has a 1px ink edge, drawn over the window that runs off its foot (none in the deck, where it is just its window) */   /* on the page a recording's frame has a 1px ink edge (none in the deck, where it is just its window) */
+/* No ink edge on a recording’s frame (it had a 1px line until the field went white): the window and its glass carry it. */
 /* A step with a loop runs it the full width of the page, its paragraph below in the reading
    column, at every width: a recording needs the room to be read. */
 .cs-step:has(video.cs-loop, .cs-shot) > .cs-media { max-width: none; width: 100%; }
@@ -1142,7 +1142,7 @@
 .topbar > .nav-home + .navlinks { margin-left: auto; }
 /* ── Footer: © and the name (home), then the contact links, one line apart as between links, one baseline ── */
 .home > .cs-frame + .contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--unit); }
-@media (max-width: 800px) { .home > .cs-frame + .contact { column-gap: var(--u2); } }   /* as the contact links are spaced there, so the name and links keep one gap */
+@media (max-width: 800px) { .home > .cs-frame + .contact { column-gap: var(--u2); } }   /* as the contact links are spaced there, so the name and links keep one gap */   /* as the contact links are spaced there, so the name and links keep one gap */
 
 /* ── Lock screen ── */
 /* ── Lock screen (the shell from scripts/build-private.mjs) ──
@@ -1153,6 +1153,7 @@
    with everything else). After unlocking it follows the content. */
 .home:has(> .cs-frame) { min-height: 100svh; box-sizing: border-box; grid-template-rows: auto 1fr auto; padding-bottom: var(--unit); }
 .home > .cs-frame + .contact { grid-column: 1 / -1; grid-row: 3; text-align: left; margin-top: calc(var(--unit) * 2); }
+@media (max-width: 800px) { .home > .cs-frame + .contact { margin-top: var(--unit); } }   /* the grid's row gap adds the other line: two, as on desktop */
 .wordmark-end a { text-decoration: none; }
 .cs-lock { max-width: calc(50% - var(--u2) / 2); }
 .cs-frame:not(.has-teaser) > .cs-lock { margin-top: var(--unit); }   /* two lines under the top row (its own one, plus one) */
@@ -1166,6 +1167,7 @@
           mask-image: linear-gradient(to bottom, #000 35%, transparent 92%);
 }
 .has-teaser .cs-lock { position: relative; margin-top: calc(var(--unit) * -1); }
+.cs-teaser > .cs-hero.cs-hero { margin-bottom: 0; }   /* at every width (the phones' two lines under a hero don't apply here), so the lock overlaps the fade */
 .cs-unlocking .cs-lock, .cs-unlocking .cs-teaser { visibility: hidden; }   /* opening with the password saved this session: no flash of the lock screen */   /* the bio's width: 6 of 12 half columns */
 .cs-lock h1 { font: inherit; letter-spacing: inherit; text-wrap: pretty; }
 .cs-lock p { opacity: var(--muted); }

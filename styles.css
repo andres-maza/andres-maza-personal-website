@@ -5,11 +5,11 @@
 }
 
 :root {
-  /* One theme, light and dark alike: Studio RAN's cool grey field, pure black ink (14.7:1). */
-  --bg: #D6D8D9;
-  --fg: #000000;
-  --card-bg: #E4E6E7;
-  --rule: rgba(0, 0, 0, 0.2);
+  /* One theme, light and dark alike: a just-off-white field, a hint warm (#F8F8F6; the grey, #D6D8D9, looked dull beside the work, and pure white was a touch stark), a near-black ink (#1A1C1D, 16:1). */
+  --bg: #F8F8F6;
+  --fg: #1A1C1D;
+  --card-bg: color-mix(in srgb, var(--fg) 6%, var(--bg));   /* a slide's place before its picture loads */
+  --rule: color-mix(in srgb, var(--fg) 10%, transparent);   /* hairline dividers: the ink at 10% (was 20%: too dark on white) */
   --logo: var(--fg);   /* brand colour = ink: the logo and links share the text colour */
   /* One weight: dark ink on the one field. */
   --weight: 400;
@@ -28,7 +28,7 @@
   --text-s: max(13px, round(calc(var(--text-m) / var(--ratio)), 1px));  /* captions, credits: one step down; 13px floor on phones */
   --text-sm: round(calc(var(--text-m) / sqrt(var(--ratio))), 1px);  /* small body: a half step down (double-stranded scale) */
   --lh-s: 1.4;
-  --muted: 0.6;   /* grey ≥ 4.5:1 on the grey field (5.1:1) */
+  --muted: 0.6;   /* grey ≥ 4.5:1 on the field (≈4.5:1, just: don't go lower) */
 
   /* Vertical rhythm: every vertical space is a multiple of one line of body text. */
   --unit: calc(var(--text-m) * var(--lh-m));   /* 28px desktop, 24px mobile: ½ = 14/12, ¼ = 7/6 */
@@ -210,34 +210,57 @@ mark {
    trackpad) and loops with no ends (carousel.js); Previous / Next and clicking a slide
    bring a slide to the front. No auto-advance. The label and the
    bar keep to the slide's width. */
-.reel { grid-column: 1 / -1; grid-row: 3; margin-top: calc(var(--unit) * 3); container-type: inline-size; }   /* shares its row with the footer (bottom right) */
-.reel { --slide: round(down, calc((100cqw - 11 * var(--u2)) * 8 / 12 + 7 * var(--u2)), 1px); }   /* 8 of 12 half columns */
+.reel { grid-column: 1 / -1; grid-row: 3; margin-top: calc(var(--unit) * 4); container-type: inline-size; }   /* shares its row with the footer (bottom right) */
+.reel { --slide: round(down, calc((100cqw - 11 * var(--u2)) * 8 / 12 + 7 * var(--u2)), 1px); }   /* 8 of 12 half columns: sets the height */
+.reel { --slide-h: round(up, calc(var(--slide) / var(--ratio)), var(--unit));   /* a golden rectangle's height on 8 half columns, up to a whole line (the pictures, 1920 wide, are sharpest on Retina below ~960px; any bigger only enlarges the blur) */
+        --slide-w: round(calc(var(--slide-h) * 5 / 3), 1px); }   /* then as wide as the pictures' own 5:3, so none is cropped */
 .reel-label { opacity: var(--muted); margin-bottom: var(--u2); }   /* the same half line above the image as the bar below */
 .reel-frame {
   display: flex;
-  gap: var(--unit);                                 /* one line between slides */
+  gap: calc(var(--unit) * 0.75);                    /* three quarters of a line between slides */
   margin-inline: calc(var(--gutter) * -1);          /* bleed to both edges of the window */
   padding-left: var(--gutter);                      /* the front slide still rests on the page margin */
   overflow-x: auto;
   scroll-behavior: smooth;   /* for the Previous / Next / click steps; hand scrolling stays free */
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+  padding-block: var(--u4); margin-block: calc(var(--u4) * -1);   /* room for a focused slide's ring, taking no space */
 }
 .reel-frame::-webkit-scrollbar { display: none; }
+.reel-frame > * { outline: none; box-shadow: 0 0 0 2px transparent, 0 0 0 4px transparent; }
+.reel-frame > *:focus-visible { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }   /* keyboard focus: an ink ring just outside the slide (a shadow, not an outline, which Chrome draws wrongly on squircle corners) */
+/* The viewfinder: an ink ring fixed where the front slide rests, the strip sliding through it, so
+   whatever is in it is the one selected. Over the strip, never in the way of a click or a drag. */
+.reel { position: relative; }
+.reel-ring {
+  position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;
+  width: var(--slide-w); height: var(--slide-h);
+  border-radius: var(--unit);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
+  will-change: transform;   /* moved with its slide by carousel.js */
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);   /* and leaning with it, as the slides do */
+}
+@media (prefers-reduced-motion: reduce) { .reel-ring { transition: none; } }   /* (its slide-over is scripted: carousel.js, eased in and out) */
+@supports (corner-shape: squircle) { .reel-ring { corner-shape: squircle; border-radius: calc(var(--unit) * 2); } }
 .reel-frame > * {
-  flex: 0 0 var(--slide);
-  width: var(--slide);
-  height: round(up, calc(var(--slide) / var(--ratio)), var(--unit));   /* a golden rectangle (the type scale’s ratio), its height up to the next whole line */
+  flex: 0 0 var(--slide-w);
+  width: var(--slide-w);
+  height: var(--slide-h);
   object-fit: cover;
   display: block;
-  border-radius: 0;   /* square corners (the images are cropped clear of their old rounded corners) */
+  border-radius: var(--unit);   /* a line's height (28 / 24): much rounder than the site's one radius, the slides are big */
   background: var(--card-bg);
   cursor: pointer;
 }
-.reel-label, .reel-bar { max-width: var(--slide); }
+.reel-label, .reel-bar { max-width: var(--slide-w); }
+/* Smooth corners: a squircle (continuous curvature, easing into the straight edge) where the browser has
+   corner-shape; it reads smaller than a round corner of the same radius, so the radius doubles to match. */
+@supports (corner-shape: squircle) {
+  .reel-frame > * { corner-shape: squircle; border-radius: calc(var(--unit) * 2); }
+}
 .reel-frame > * {
   transform: translateX(var(--lean, 0px));                /* leans towards the edge the mouse is near (carousel.js) */
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;   /* the lean, and the focus ring fading */
 }
 .reel-frame > * { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 .reel-frame > *.is-front { cursor: grab; }   /* drag the strip by hand (carousel.js) */
@@ -247,7 +270,8 @@ mark {
 @media (prefers-reduced-motion: reduce) { .reel-frame > * { transition: none; } }
 /* A slide can be a frame instead of a picture: the case study hero's blue, still, with its fine
    grain, and the screens on top where the picture had them. */
-.reel-sky { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, #3673E3 0%, #A3C9F5 75%); }   /* the hero sky's blue */
+.reel-sky { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(0deg, #9DBDF0 0%, #DCE9FB 75%); }   /* Betterment: a soft blue, pale at the top, deepening to the foot (much softer than the case study hero's sky) */
+.reel-sky-af { background: linear-gradient(0deg, #D3D09B 0%, #F3F2E0 75%); }   /* Ancient Foods: the same, in its olive cream */
 .reel-sky::before {   /* the hero's fine, still grain */
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -296,6 +320,8 @@ mark {
   .home .bio, .reel, .contact, .home > .logo-sidebar { grid-column: 1; }
   .reel { grid-row: auto; }
   .reel { --slide: calc(100cqw - var(--unit) * 2); }   /* phones: most of the screen, the next slide peeks */
+  .reel { --slide-h: round(calc(var(--slide) * 3 / 5), var(--unit)); }   /* 5:3 on whole lines, about that wide */
+  .reel { margin-top: calc(var(--unit) * 3); }   /* phones: four lines to the reel, with the row gap's line */
   .home > .logo-sidebar { margin-bottom: var(--unit); }
   .contact { grid-row: auto; margin-top: var(--unit); text-align: left; }   /* phones: its own line below the reel, flush left with everything else */
   .topbar { margin-bottom: 0; gap: 0 var(--u2); }   /* the grid’s row gap gives the line below; a wrapped second line stays on the line grid */

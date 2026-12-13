@@ -48,8 +48,8 @@
     '  float t=T*.06;',
     '  vec2 q=vec2(soft(p*.8+vec2(0.,t)),soft(p*.8+vec2(5.2,1.3)-t*.8));',
     '  vec2 w=vec2(soft(p*.7+1.3*q+vec2(1.7,9.2)+t*.6),soft(p*.7+1.3*q+vec2(8.3,2.8)-t*.5));',
-    // The sky: deeper blue at the top, paler below, gently uneven.
-    '  vec3 top=vec3(.21,.45,.89),low=vec3(.64,.79,.96);',
+    // The sky: the homepage Betterment slide's soft blue, pale at the top (#DCE9FB), deeper below (#9DBDF0), gently uneven.
+    '  vec3 top=vec3(.863,.914,.984),low=vec3(.616,.741,.941);',
     '  vec3 col=mix(low,top,smoothstep(.25,1.,uv.y+(q.x-.5)*.3));',
     // The clouds: their edges eaten into tufts by billows that move with the wind; cream-white,
     // lightly lit gold and peach where they're thick, and a little translucent. A faint lilac haze around them keeps blue and
