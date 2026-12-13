@@ -228,7 +228,7 @@ mark {
 }
 .reel-frame::-webkit-scrollbar { display: none; }
 .reel-frame > * { outline: none; box-shadow: 0 0 0 2px transparent, 0 0 0 4px transparent; }
-.reel-frame > *:focus-visible { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }   /* keyboard focus: an ink ring just outside the slide (a shadow, not an outline, which Chrome draws wrongly on squircle corners) */
+/* Keyboard focus has no ring of its own: the carousel's ring (below) glides onto the focused slide and rides it to the front. */
 /* The viewfinder: an ink ring fixed where the front slide rests, the strip sliding through it, so
    whatever is in it is the one selected. Over the strip, never in the way of a click or a drag. */
 .reel { position: relative; }

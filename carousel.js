@@ -80,7 +80,7 @@
   let goal = HOME;           // strip index the glide is heading for
   let gliding = false, restTimer = null;
   let touching = false, touch = false;   // a finger is down; the last scroll was by touch
-  let ringRest = function () {}, ringTo = function () {};   // set below, with the ring
+  let ringRest = function () {}, ringTo = function () {}, ringOnto = function () {};   // set below, with the ring
   const recentre = function () {
     const sets = Math.floor((index() - HOME) / n);
     if (sets) jump(frame.scrollLeft - sets * setWidth());
@@ -112,8 +112,23 @@
   // Bring strip slide i (any copy) to the front, smoothly.
   let offAt = null;      // where the mouse was when the strip landed
   let leanOff = false;   // after a step the strip lands square: and stays put while the mouse is at that edge of it (moving onto another slide, to the middle or away brings the lean back)
-  const go = function (i) {
-    ringTo(0);              // the ring eases to where the slide will land (at the margin): usually it's already there
+  // From the keyboard the ring goes first: it glides onto the slide where it sits, then the strip
+  // brings both to the front. Otherwise the slide comes into the ring, which stays (or eases to the landing).
+  let keyTimer = null;
+  const KEY_GLIDE = 550;   // ms
+  const go = function (i, keys) {
+    clearTimeout(keyTimer);
+    if (keys && !still.matches && i >= 0 && i * step() <= frame.scrollWidth - frame.clientWidth) {
+      clearTimeout(restTimer);
+      goal = i; gliding = true;
+      ringOnto(i);
+      keyTimer = setTimeout(function () { move(i); }, KEY_GLIDE);
+      return;
+    }
+    if (keys) ringOnto(i); else ringTo(0);
+    move(i);
+  };
+  const move = function (i) {
     stopCoast();
     leanOff = true;
     offAt = null;
@@ -130,7 +145,7 @@
     restIn(400);            // in case it's already there and nothing scrolls
     frame.scrollTo({ left: i * s });
   };
-  const by = function (d) { go((gliding ? goal : index()) + d); };   // from where it's heading
+  const by = function (d, keys) { go((gliding ? goal : index()) + d, keys); };   // from where it's heading
 
   document.querySelectorAll('.reel-bar a').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); by(Number(a.dataset.step)); });
@@ -251,12 +266,23 @@
   frame.addEventListener('focusin', function (e) {
     const i = slides.indexOf(e.target);
     if (i < 0 || !e.target.matches(':focus-visible')) return;
-    if (i !== (gliding ? goal : index())) go(i);
+    const at = gliding ? goal : index();
+    if (((i - at) % n + n) % n) go(i, true);   // a different project (copies of the same one count as the same)
   });
   frame.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab' && !e.altKey && !e.metaKey && !e.ctrlKey) {   // Tab from slide to slide: focus without the browser's jump-scroll, so the ring can go first
+      const k = originals.indexOf(document.activeElement), to = k + (e.shiftKey ? -1 : 1);
+      if (k > -1 && to >= 0 && to < n) {
+        e.preventDefault();
+        originals[to].focus({ preventScroll: true });
+        const at = gliding ? goal : index();
+        by(to - ((at % n) + n) % n, true);   // to that project's copy nearest the front
+      }
+      return;
+    }
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
-    by(e.key === 'ArrowRight' ? 1 : -1);
+    by(e.key === 'ArrowRight' ? 1 : -1, true);
     if (slides.indexOf(document.activeElement) > -1) {   // focus follows, to the real slide of the same project
       const k = ((goal % n) + n) % n;
       if (document.activeElement !== originals[k]) { originals[k].focus({ preventScroll: true }); }
@@ -267,13 +293,13 @@
   // more than halfway in (the moment the caption changes), it slides over to frame that one and
   // travels with it until the strip comes to rest, then holds still again.
   const ring = ringEl;
-  let stepNow = step(), ringIdx = null, following = false, ringX = 0, glide = null, stepping = false;
-  const GLIDE = 800, OVER = 0.75;   // ms, eased in and out; how far the next slide comes in before the ring goes to it
+  let stepNow = step(), ringIdx = null, following = false, ringX = 0, glide = null, stepping = false, pinned = false;
+  const GLIDE = 800, OVER = 0.75;   // (KEY_GLIDE, the keyboard's shorter one, is set above, with go)   // ms, eased in and out; how far the next slide comes in before the ring goes to it
   const ease = function (p) { return p < 0.5 ? 16 * Math.pow(p, 5) : 1 - Math.pow(-2 * p + 2, 5) / 2; };   // quintic in-out: lingers, swoops, settles slowly; no overshoot
   const slideX = function (f) { return f * stepNow - frame.scrollLeft; };   // where strip slide f is, from the margin
   const setRing = function () { ring.style.transform = 'translateX(' + ringX.toFixed(1) + 'px)'; };
   const glideStep = function (now) {   // from where the ring was to where its slide is now (the slide may be moving)
-    const p = Math.min(1, (now - glide.start) / (still.matches ? 1 : GLIDE));
+    const p = Math.min(1, (now - glide.start) / (still.matches ? 1 : glide.dur || GLIDE));
     ringX = glide.from + ((glide.to != null ? glide.to : slideX(ringIdx)) - glide.from) * ease(p);
     setRing();
     if (p < 1) requestAnimationFrame(glideStep); else glide = null;
@@ -281,8 +307,9 @@
   const placeRing = function () {
     if (!ring) return;
     const pos = frame.scrollLeft / stepNow;     // in slides, along the strip
-    if (stepping || ringIdx === null) { ringIdx = Math.round(pos); return; }   // stepping (Next, a click, the keys): easing to the landing, or already there
+    if (stepping || ringIdx === null) { ringIdx = Math.round(pos); return; }   // stepping (Next, a click): easing to the landing, or already there
     if (Math.abs(pos - ringIdx) > n / 2) ringIdx += Math.round((pos - ringIdx) / n) * n;   // the strip's quiet jump between sets
+    if (pinned) { if (!glide) { ringX = slideX(ringIdx); setRing(); } return; }   // from the keyboard: on its slide, riding it in
     let moved = false;
     while (pos - ringIdx > OVER) { ringIdx++; moved = true; }     // the next slide three quarters in: the ring goes to it
     while (ringIdx - pos > OVER) { ringIdx--; moved = true; }     // or the one before, scrolling back
@@ -293,10 +320,17 @@
     }
     if (following && !glide) { ringX = slideX(ringIdx); setRing(); }
   };
-  ringRest = function () { following = false; stepping = false; };
+  ringRest = function () { following = false; stepping = false; pinned = false; };
+  ringOnto = function (i) {   // the keyboard: glide onto strip slide i, wherever it is, and ride it to the front
+    if (!ring) return;
+    stepping = false; following = true; pinned = true; ringIdx = i;
+    const running = !!glide;
+    glide = { from: ringX, start: performance.now(), dur: KEY_GLIDE };   // aimed at the slide, which holds still until the ring is on it
+    if (!running) requestAnimationFrame(glideStep);
+  };
   ringTo = function (x) {   // ease to a fixed place (where a stepped slide will land), and hold there until the strip rests
     if (!ring) return;
-    following = false; stepping = true;
+    following = false; stepping = true; pinned = false;
     if (Math.abs(ringX - x) < 0.5 && !glide) return;   // already there
     const running = !!glide;
     glide = { from: ringX, to: x, start: performance.now() };
