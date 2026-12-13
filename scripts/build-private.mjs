@@ -117,7 +117,7 @@ async function separateMedia(html, dir, outDir, key) {
 
 // A short hash of each shared file, added to its link, so a changed stylesheet or script is
 // never served stale from a browser's cache.
-const SHARED = ['styles.css', 'case-study.css', 'unlock.js', 'present.js', 'name.js', 'work.js', 'stage.js', 'sky.js', 'loops.js'];
+const SHARED = ['styles.css', 'case-study.css', 'stats.js', 'unlock.js', 'present.js', 'name.js', 'work.js', 'stage.js', 'sky.js', 'loops.js'];
 const ver = Object.fromEntries(await Promise.all(SHARED.map(async (f) => {
   const digest = await crypto.subtle.digest('SHA-256', await readFile(join(ROOT, f)));
   return [f, Buffer.from(digest).toString('hex').slice(0, 8)];
@@ -183,6 +183,7 @@ const shell = ({ title, description, payload, base, up, lockText, current, tease
     </footer>
   </div>
   <script type="application/json" id="cs-payload">${JSON.stringify(payload)}</script>
+  <script src="${base}${v('stats.js')}"></script>
   <script src="${base}${v('unlock.js')}"></script>
   <script src="${base}${v('present.js')}"></script>
   <script src="${base}${v('name.js')}"></script>

@@ -73,6 +73,7 @@
       a { text-decoration: none; }
     }
   </style>
+  <script src="../stats.js"></script>
 </head>
 <body>
   <div class="home">
@@ -80,7 +81,7 @@
     <header class="topbar">
       <a href="../">← Home</a>
       <nav class="navlinks" aria-label="Résumé">
-        <a href="andres-maza-resume.pdf" download>Download PDF</a>
+        <a href="andres-maza-resume.pdf" download onclick="window.csTrack && window.csTrack('resume-pdf', 'Downloaded the résumé PDF')">Download PDF</a>
       </nav>
     </header>
 

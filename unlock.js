@@ -68,10 +68,11 @@
     document.dispatchEvent(new Event('cs-revealed'));
   }
 
-  async function attempt(password) {
+  async function attempt(password, how) {
     try {
       reveal(await decrypt(password));
       keep(password);   // (re)starts the 30 days
+      if (how && window.csTrack) window.csTrack('unlock/' + how + location.pathname, 'Unlocked (' + how + '): ' + document.title);   // stats.js
       return true;
     } catch (e) {
       return false;
@@ -84,7 +85,7 @@
     if (!typed) return;
     button.disabled = true;
     error.textContent = '';
-    const ok = await attempt(typed);
+    const ok = await attempt(typed, 'typed');
     if (!ok) {
       button.disabled = false;
       error.textContent = 'That password didn’t work. Try again?';
@@ -113,8 +114,8 @@
   const done = function () { root.classList.remove('cs-unlocking'); };
   const trySaved = function () {
     if (!saved || saved === linked) return done();
-    attempt(saved).then(function (ok) { if (!ok) forget(); done(); });
+    attempt(saved, 'remembered').then(function (ok) { if (!ok) forget(); done(); });
   };
-  if (linked) attempt(linked).then(function (ok) { if (ok) done(); else trySaved(); });
+  if (linked) attempt(linked, 'link').then(function (ok) { if (ok) done(); else trySaved(); });
   else trySaved();
 })();

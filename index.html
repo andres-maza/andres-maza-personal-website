@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="styles.css" />
   <!-- A share link to the homepage (#k=…, see README): remember the case studies' password on this
        device for 30 days, as unlock.js does once it works, and take the key out of the address bar. -->
+  <script src="stats.js"></script>
   <script>(function () {
     var m = location.hash.match(/^#(?:.*&)?k=([^&]+)/);
     if (!m) return;
@@ -20,6 +21,7 @@
     try {
       var p; try { p = decodeURIComponent(m[1]); } catch (e) { p = m[1]; }
       localStorage.setItem('cs-pass', JSON.stringify({ p: p, until: Date.now() + 30 * 864e5 }));
+      window.csTrack && window.csTrack('share-link/home', 'Opened a share link (homepage)');
     } catch (e) {}
   })();</script>
 </head>
