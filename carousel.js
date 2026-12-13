@@ -131,7 +131,7 @@
   };
 
   // Bring strip slide i (any copy) to the front, smoothly.
-  let leanOff = false;   // after a step the strip lands square, and stays put while the mouse is anywhere near that edge (only the middle of the front slide, or leaving the strip, brings the lean back)
+  let leanOff = false, offOn;   // after a step the strip lands square and stays put while the mouse stays on the slide it landed on (offOn); leaving that slide, the middle of the front one or the strip brings the lean back
   // The slide comes into the ring, which never moves.
   const go = function (i) {
     cancelSnap();
@@ -139,7 +139,7 @@
   };
   const move = function (i) {
     stopCoast();
-    leanOff = true;
+    leanOff = true; offOn = undefined;
     lean();
     const s = step();
     if (i < 0 || i * s > frame.scrollWidth - frame.clientWidth) {   // off the runway (a long run of presses without a pause)
@@ -258,7 +258,12 @@
   const track = function (e) {
     if (e.pointerType !== 'mouse') return;
     pointerX = e.clientX;
-    lean();   // (after a step, the lean stays off until the pointer reaches the middle of the front slide or leaves the strip: lean() and pointerleave)
+    if (leanOff) {   // after a step: off while the pointer stays on the slide it was on when the strip landed
+      const el = e.target.closest('.reel-frame > *');
+      if (gliding || offOn === undefined) offOn = el;   // (where it is when the strip lands)
+      else if (el !== offOn) leanOff = false;           // off that slide: into a gap, onto another, so re-entering one leans again
+    }
+    lean();
   };
   frame.addEventListener('pointermove', track);
   frame.addEventListener('pointerdown', track);
