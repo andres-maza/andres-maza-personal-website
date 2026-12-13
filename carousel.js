@@ -131,8 +131,7 @@
   };
 
   // Bring strip slide i (any copy) to the front, smoothly.
-  let offAt = null;      // where the mouse was when the strip landed
-  let leanOff = false;   // after a step the strip lands square: and stays put while the mouse is at that edge of it (moving onto another slide, to the middle or away brings the lean back)
+  let leanOff = false;   // after a step the strip lands square, and stays put while the mouse is anywhere near that edge (only the middle of the front slide, or leaving the strip, brings the lean back)
   // The slide comes into the ring, which never moves.
   const go = function (i) {
     cancelSnap();
@@ -141,7 +140,6 @@
   const move = function (i) {
     stopCoast();
     leanOff = true;
-    offAt = null;
     lean();
     const s = step();
     if (i < 0 || i * s > frame.scrollWidth - frame.clientWidth) {   // off the runway (a long run of presses without a pause)
@@ -260,14 +258,7 @@
   const track = function (e) {
     if (e.pointerType !== 'mouse') return;
     pointerX = e.clientX;
-    if (leanOff) {
-      // Only moving on another slide counts, once the strip has landed. A resting hand
-      // jitters, so it takes half a line (--unit / 2) of travel.
-      const slack = (parseFloat(getComputedStyle(frame).lineHeight) || 28) / 2;
-      if (gliding || !offAt) offAt = { x: e.clientX, y: e.clientY };
-      else if (Math.hypot(e.clientX - offAt.x, e.clientY - offAt.y) >= slack && slides.indexOf(e.target.closest('.reel-frame > *')) > -1 && !e.target.closest('.reel-frame > *').classList.contains('is-front')) leanOff = false;
-    }
-    lean();
+    lean();   // (after a step, the lean stays off until the pointer reaches the middle of the front slide or leaves the strip: lean() and pointerleave)
   };
   frame.addEventListener('pointermove', track);
   frame.addEventListener('pointerdown', track);
