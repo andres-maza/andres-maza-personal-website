@@ -300,7 +300,8 @@
   const setRing = function () { ring.style.transform = 'translateX(' + ringX.toFixed(1) + 'px)'; };
   const glideStep = function (now) {   // from where the ring was to where its slide is now (the slide may be moving)
     const p = Math.min(1, (now - glide.start) / (still.matches ? 1 : glide.dur || GLIDE));
-    ringX = glide.from + ((glide.to != null ? glide.to : slideX(ringIdx)) - glide.from) * ease(p);
+    if (glide.to != null) ringX = glide.from + (glide.to - glide.from) * ease(p);   // to a fixed place
+    else ringX = slideX(ringIdx) + glide.off * (1 - ease(p));   // onto a slide: stuck to it at once, the gap between them easing away, so it never chases
     setRing();
     if (p < 1) requestAnimationFrame(glideStep); else glide = null;
   };
@@ -315,8 +316,9 @@
     while (ringIdx - pos > OVER) { ringIdx--; moved = true; }     // or the one before, scrolling back
     if (moved) {
       following = true;
-      if (!glide) { glide = { from: ringX, start: performance.now() }; requestAnimationFrame(glideStep); }
-      else glide.from = ringX, glide.start = performance.now(), glide.to = null;   // already gliding: on to the newer one, from here
+      const off = ringX - slideX(ringIdx);
+      if (!glide) { glide = { off: off, start: performance.now() }; requestAnimationFrame(glideStep); }
+      else glide.off = off, glide.start = performance.now(), glide.to = null, glide.dur = 0;   // already gliding: on to the newer one, from here
     }
     if (following && !glide) { ringX = slideX(ringIdx); setRing(); }
   };
@@ -325,7 +327,7 @@
     if (!ring) return;
     stepping = false; following = true; pinned = true; ringIdx = i;
     const running = !!glide;
-    glide = { from: ringX, start: performance.now(), dur: KEY_GLIDE };   // aimed at the slide, which holds still until the ring is on it
+    glide = { off: ringX - slideX(i), start: performance.now(), dur: KEY_GLIDE };   // onto the slide, which holds still until the ring is on it
     if (!running) requestAnimationFrame(glideStep);
   };
   ringTo = function (x) {   // ease to a fixed place (where a stepped slide will land), and hold there until the strip rests
