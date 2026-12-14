@@ -145,14 +145,19 @@
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
   display: flex; align-items: center; gap: var(--u2) var(--unit);
   padding: var(--u2) var(--unit) var(--unit);   /* the frame's full width, one line in from its sides and bottom */
-  --pfg: #D6D6D6; --pbg: #000000;   /* dark mode's ink and page, in both themes: light words with a dark halo */
+  --pfg: #F4F4F4; --pbg: #000000;   /* light words on a dark gradient, in both themes */
   color: var(--pfg);
-  text-shadow: 0 1px 2px color-mix(in srgb, var(--pbg) 60%, transparent), 0 0 var(--u4) color-mix(in srgb, var(--pbg) 55%, transparent);   /* a dark halo, so it reads over the recording and the quiet field */
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--pbg) 35%, transparent);   /* one small, tight shadow to crisp the edges (a wide halo smudged the words over the white screens) */
   font-size: var(--text-sm); line-height: var(--lh-m);
   opacity: 0; pointer-events: none;
   transition: opacity .35s ease;
 }
 .cs-player.is-shown { opacity: 1; pointer-events: auto; }
+.cs-player::before {   /* what the words sit on: a soft dark gradient along the foot of the frame, fading with the controls */
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 0; right: 0; bottom: 0; height: calc(100% + var(--unit) * 2);
+  background: linear-gradient(to top, color-mix(in srgb, var(--pbg) 62%, transparent), color-mix(in srgb, var(--pbg) 28%, transparent) 50%, transparent);
+}
 .cs-hero:has(video.cs-loop) { cursor: pointer; }   /* a click on the picture plays or pauses it */
 :root:not(.is-presenting) .cs-step .cs-hero:has(video.cs-loop, .cs-shot) { background: none; border-radius: var(--radius); }   /* the site's one radius, as the lock field's */   /* no field: the page shows through behind the window, inside the frame's ink edge */
 :root:not(.is-presenting) .cs-step .cs-hero:has(video.cs-loop, .cs-shot)::before { display: none; }   /* nor the grain */
