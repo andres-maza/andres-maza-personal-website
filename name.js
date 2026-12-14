@@ -177,8 +177,8 @@
     return moved;
   };
 
-  // The favicon: a condensed serif "A" (Instrument Serif), black on a block of the site's white field, scrambling with
-  // the name through the "A"'s forms and faces (on load and as the pointer moves; it holds still while anything
+  // The favicon: a condensed serif "A" (Instrument Serif), black (white in dark mode) on no background, its ink the
+  // icon's full height, scrambling with the name through the "A"'s forms and faces (on load and as the pointer moves; it holds still while anything
   // scrolls) and settling back to the serif "A". Drawn on a canvas and swapped into the tab's icon. Browsers that ignore
   // icon changes (Safari) keep the static one from the page's <link>.
   const favicon = function () {
@@ -191,17 +191,22 @@
     const ICON_MS = 280;       // tab icons are slow to repaint: change at most this often
     const SCROLL_HOLD = 250;   // and not at all until this long after the last scroll, so scrolling stays smooth
     const frames = new Map();   // each icon is drawn and encoded once, then reused
+    const dark = matchMedia('(prefers-color-scheme: dark)');
     const render = function (style, text) {
-      const key = style + text;
+      const key = (dark.matches ? 'd' : 'l') + style + text;
       if (frames.has(key)) return frames.get(key);
       const st = STYLES[style];
-      ctx.fillStyle = '#FFFFFF';   // the site's field (white)
-      ctx.fillRect(0, 0, S, S);
-      ctx.fillStyle = '#000';
-      ctx.font = (st.italic ? 'italic ' : '') + '400 ' + S * 0.9 + 'px ' + st.family;
-      const m = ctx.measureText(text);
+      ctx.clearRect(0, 0, S, S);   // no block behind it: the tab shows through
+      ctx.fillStyle = dark.matches ? '#FFF' : '#000';   // black, or white on a dark tab bar
+      const face = function (px) { ctx.font = (st.italic ? 'italic ' : '') + '400 ' + px + 'px ' + st.family; };
+      // size the glyph's ink to the icon's full height (or full width, for a glyph wider than tall)
+      face(S);
+      let m = ctx.measureText(text);
+      const inkW = m.actualBoundingBoxRight + m.actualBoundingBoxLeft;
+      const inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+      if (inkW > 0 && inkH > 0) { face(S * Math.min(S / inkH, S / inkW)); m = ctx.measureText(text); }
       // centre the glyph's ink, whatever its face's metrics
-      const x = (S - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft)) / 2 + m.actualBoundingBoxLeft;
+      const x = (S - (m.actualBoundingBoxRight + m.actualBoundingBoxLeft)) / 2 + m.actualBoundingBoxLeft;
       const y = (S + m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
       ctx.fillText(text, x, y);
       const url = canvas.toDataURL('image/png');
@@ -266,6 +271,7 @@
     // Still for now: the serif "A" is drawn once, in Instrument Serif, and held. To bring the scramble back:
     // ready.then(function () { plain(); prepare(); intro(INTRO_MS); }); return moved;
     ready.then(plain);
+    dark.addEventListener && dark.addEventListener('change', function () { shown = null; plain(); });
     return null;
   };
 
