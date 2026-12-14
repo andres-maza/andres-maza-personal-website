@@ -247,6 +247,19 @@
     const at = gliding ? goal : index();
     if (((i - at) % n + n) % n) go(i);   // a different project (copies of the same one count as the same)
   });
+  // With the mouse over the strip, the arrows step it too, with nothing focused (the frame's own
+  // handler, below, covers a focused slide; a field being typed in is left alone).
+  let over = false;
+  frame.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = true; });
+  frame.addEventListener('pointerleave', function () { over = false; });
+  document.addEventListener('keydown', function (e) {
+    if (!over || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (frame.contains(document.activeElement)) return;   // the frame's handler has it
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault();
+    by(e.key === 'ArrowRight' ? 1 : -1);
+  });
   frame.addEventListener('keydown', function (e) {
     if (e.key === 'Tab' && !e.altKey && !e.metaKey && !e.ctrlKey) {   // Tab from slide to slide: focus without the browser's jump-scroll; the strip steps as the arrows do
       const k = originals.indexOf(document.activeElement), to = k + (e.shiftKey ? -1 : 1);
