@@ -132,7 +132,7 @@ const shell = ({ title, description, payload, base, up, lockText, current, tease
   <meta name="robots" content="noindex" />
   <title>${escapeHtml(title)} — Andres Maza</title>
   <meta name="description" content="${escapeHtml(description)}" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F8F8F6'/><text x='32' y='53' fill='%23000' font-family='Instrument Serif,Georgia,serif' font-size='60' text-anchor='middle'>A</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23FFFFFF'/><text x='32' y='53' fill='%23000' font-family='Instrument Serif,Georgia,serif' font-size='60' text-anchor='middle'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@350..400&display=swap" />

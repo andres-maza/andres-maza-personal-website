@@ -195,7 +195,7 @@
       const key = style + text;
       if (frames.has(key)) return frames.get(key);
       const st = STYLES[style];
-      ctx.fillStyle = '#F8F8F6';   // the site's field (just off white)
+      ctx.fillStyle = '#FFFFFF';   // the site's field (white)
       ctx.fillRect(0, 0, S, S);
       ctx.fillStyle = '#000';
       ctx.font = (st.italic ? 'italic ' : '') + '400 ' + S * 0.9 + 'px ' + st.family;

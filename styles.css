@@ -5,8 +5,8 @@
 }
 
 :root {
-  /* One theme, light and dark alike: a just-off-white field, a hint warm (#F8F8F6; the grey, #D6D8D9, looked dull beside the work, and pure white was a touch stark), a near-black ink (#1A1C1D, 16:1). */
-  --bg: #F8F8F6;
+  /* One theme, light only for now: a white field (the grey, #D6D8D9, looked dull beside the work; #F8F8F6 was tried), a near-black ink (#1A1C1D, 17:1). */
+  --bg: #FFFFFF;
   --fg: #1A1C1D;
   --card-bg: color-mix(in srgb, var(--fg) 6%, var(--bg));   /* a slide's place before its picture loads */
   --rule: color-mix(in srgb, var(--fg) 10%, transparent);   /* hairline dividers: the ink at 10% (was 20%: too dark on white) */
@@ -211,13 +211,13 @@ mark {
    bring a slide to the front. No auto-advance. The label and the
    bar keep to the slide's width. */
 .reel { grid-column: 1 / -1; grid-row: 3; margin-top: calc(var(--unit) * 4); container-type: inline-size; }   /* shares its row with the footer (bottom right) */
-.reel { --slide: round(down, calc((100cqw - 11 * var(--u2)) * 8 / 12 + 7 * var(--u2)), 1px); }   /* 8 of 12 half columns: sets the height */
+.reel { --slide-gap: calc(var(--unit) * 0.75); --slide: round(down, calc((100cqw - 11 * var(--u2)) * 8 / 12 + 7 * var(--u2)), 1px); }   /* 8 of 12 half columns: sets the height */
 .reel { --slide-h: round(up, calc(var(--slide) / var(--ratio)), var(--unit));   /* a golden rectangle's height on 8 half columns, up to a whole line (the pictures, 1920 wide, are sharpest on Retina below ~960px; any bigger only enlarges the blur) */
         --slide-w: round(calc(var(--slide-h) * 5 / 3), 1px); }   /* then as wide as the pictures' own 5:3, so none is cropped */
 .reel-label { opacity: var(--muted); margin-bottom: var(--u2); }   /* the same half line above the image as the bar below */
 .reel-frame {
   display: flex;
-  gap: calc(var(--unit) * 0.75);                    /* three quarters of a line between slides */
+  gap: var(--slide-gap);                            /* three quarters of a line between slides */
   margin-inline: calc(var(--gutter) * -1);          /* bleed to both edges of the window */
   padding-left: var(--gutter);                      /* the front slide still rests on the page margin */
   overflow-x: auto;
@@ -228,15 +228,27 @@ mark {
 }
 .reel-frame::-webkit-scrollbar { display: none; }
 .reel-frame > * { outline: none; box-shadow: 0 0 0 2px transparent, 0 0 0 4px transparent; }
-/* Keyboard focus has no ring of its own: the carousel's ring (below) glides onto the focused slide and rides it to the front. */
-/* The viewfinder: an ink ring fixed where the front slide rests, the strip sliding through it, so
-   whatever is in it is the one selected. Over the strip, never in the way of a click or a drag. */
+/* Keyboard focus has no ring of its own: the slide comes to the front, into the glass ring (below), which marks it. */
 .reel { position: relative; }
 .reel-ring {
+  /* A band of glass on the front slide, just inside its edge: the slide's own edge, and whatever slides
+     under the band, is seen frosted, brighter and, in Chrome, bent as through a lens (an SVG displacement
+     in the backdrop filter), with a bright rim. Only the band shows: the middle is masked out. */
+  --b: 8px;   /* the band */
   position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;
   width: var(--slide-w); height: var(--slide-h);
+  padding: var(--b);
   border-radius: var(--unit);
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
+  background: linear-gradient(180deg, rgb(255 255 255 / .34), rgb(255 255 255 / .08)), color-mix(in srgb, var(--fg) 5%, transparent);   /* the sheen, over a faint grey of the ink */
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55), inset 0 1px 0 rgb(255 255 255 / .9), inset 0 -1px 0 rgb(0 0 0 / .08);
+  -webkit-backdrop-filter: saturate(1.6) brightness(1.08);   /* no blur: re-blurring the moving slides every frame made the strip judder */
+          backdrop-filter: saturate(1.6) brightness(1.08);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@supports (backdrop-filter: url(#reel-glass)) {
+  .reel-ring { backdrop-filter: url(#reel-glass) saturate(1.6) brightness(1.08); }   /* Chrome: bent as well */
 }
 @supports (corner-shape: squircle) { .reel-ring { corner-shape: squircle; border-radius: calc(var(--unit) * 2); } }
 .reel-frame > * {
