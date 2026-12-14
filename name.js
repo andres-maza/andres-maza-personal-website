@@ -178,9 +178,10 @@
   };
 
   // The favicon: a condensed serif "A" (Instrument Serif), black (white in dark mode) on no background, its ink 88% of
-  // the icon's height, scrambling with the name through the "A"'s forms and faces (on load and as the pointer moves; it holds still while anything
-  // scrolls) and settling back to the serif "A". Drawn on a canvas and swapped into the tab's icon. Browsers that ignore
-  // icon changes (Safari) keep the static one from the page's <link>.
+  // the icon's height, sitting on its bottom edge, scrambling with the name through the "A"'s forms and faces (on load
+  // and as the pointer moves; it holds still while anything scrolls) and settling back to the serif "A". Drawn on a
+  // canvas and swapped into the tab's icon. Browsers that ignore icon changes (Safari) keep the static one from the
+  // page's <link>.
   const favicon = function () {
     const link = document.querySelector('link[rel~="icon"]');
     const canvas = document.createElement('canvas');
@@ -206,9 +207,9 @@
       const inkW = m.actualBoundingBoxRight + m.actualBoundingBoxLeft;
       const inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
       if (inkW > 0 && inkH > 0) { face(S * FILL * Math.min(S / inkH, S / inkW)); m = ctx.measureText(text); }
-      // centre the glyph's ink, whatever its face's metrics
+      // centre the glyph's ink across; sit its baseline on the icon's bottom edge (the room left over goes above it)
       const x = (S - (m.actualBoundingBoxRight + m.actualBoundingBoxLeft)) / 2 + m.actualBoundingBoxLeft;
-      const y = (S + m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+      const y = S - Math.max(0, m.actualBoundingBoxDescent);
       ctx.fillText(text, x, y);
       const url = canvas.toDataURL('image/png');
       frames.set(key, url);
