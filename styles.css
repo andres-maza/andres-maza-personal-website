@@ -227,6 +227,13 @@ mark {
   padding-block: var(--u4); margin-block: calc(var(--u4) * -1);   /* room for a focused slide's ring, taking no space */
 }
 .reel-frame::-webkit-scrollbar { display: none; }
+/* On a touch screen the strip snaps natively, so a swipe's momentum runs straight on into the nearest
+   slide (a scripted snap after it would fight the momentum: a stutter). Mouse and trackpad keep the
+   scripted, eased snap (carousel.js). */
+@media (hover: none) and (pointer: coarse) {
+  .reel-frame { scroll-snap-type: x mandatory; scroll-padding-inline-start: var(--gutter); }
+  .reel-frame > * { scroll-snap-align: start; }
+}
 .reel-frame > * { outline: none; box-shadow: 0 0 0 2px transparent, 0 0 0 4px transparent; }
 /* Keyboard focus has no ring of its own: the slide comes to the front, into the glass ring (below), which marks it. */
 .reel { position: relative; }

@@ -78,6 +78,7 @@
   let goal = HOME;           // strip index the glide is heading for
   let gliding = false, restTimer = null;
   let touching = false, touch = false;   // a finger is down; the last scroll was by touch
+  const coarse = matchMedia('(hover: none) and (pointer: coarse)');   // a touch screen: its own snapping, which blends with the swipe's momentum
   const recentre = function () {
     const sets = Math.floor((index() - HOME) / n);
     if (sets) jump(frame.scrollLeft - sets * setWidth());
@@ -90,7 +91,7 @@
       // Snap: a hand scroll, drag or swipe that stops between slides eases on to the nearest one, so a
       // slide always rests in the ring (CSS scroll snapping would fight the loop's quiet jumps).
       const off = frame.scrollLeft - index() * step();
-      if (Math.abs(off) > 1) { snapTo(index()); return; }
+      if (Math.abs(off) > 1 && !(touch && coarse.matches)) { snapTo(index()); return; }   // (a touch screen snaps natively: styles.css)
       recentre();
     }, ms);
   };
