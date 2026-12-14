@@ -156,7 +156,7 @@
 .cs-player::before {   /* what the words sit on: a soft dark gradient along the foot of the frame, fading with the controls */
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   left: 0; right: 0; bottom: 0; height: calc(100% + var(--unit) * 2);
-  background: linear-gradient(to top, color-mix(in srgb, var(--pbg) 62%, transparent), color-mix(in srgb, var(--pbg) 28%, transparent) 50%, transparent);
+  background: linear-gradient(to top, color-mix(in srgb, var(--pbg) 48%, transparent), color-mix(in srgb, var(--pbg) 20%, transparent) 50%, transparent);
 }
 .cs-hero:has(video.cs-loop) { cursor: pointer; }   /* a click on the picture plays or pauses it */
 :root:not(.is-presenting) .cs-step .cs-hero:has(video.cs-loop, .cs-shot) { background: none; border-radius: var(--radius); }   /* the site's one radius, as the lock field's */   /* no field: the page shows through behind the window, inside the frame's ink edge */
