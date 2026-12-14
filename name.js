@@ -177,8 +177,8 @@
     return moved;
   };
 
-  // The favicon: a condensed serif "A" (Instrument Serif), black (white in dark mode) on no background, its ink the
-  // icon's full height, scrambling with the name through the "A"'s forms and faces (on load and as the pointer moves; it holds still while anything
+  // The favicon: a condensed serif "A" (Instrument Serif), black (white in dark mode) on no background, its ink 88% of
+  // the icon's height, scrambling with the name through the "A"'s forms and faces (on load and as the pointer moves; it holds still while anything
   // scrolls) and settling back to the serif "A". Drawn on a canvas and swapped into the tab's icon. Browsers that ignore
   // icon changes (Safari) keep the static one from the page's <link>.
   const favicon = function () {
@@ -187,6 +187,7 @@
     const ctx = canvas.getContext && canvas.getContext('2d');
     if (!link || !ctx) return null;
     const S = 64;
+    const FILL = 0.88;   // the glyph's share of the icon's height (full height read a touch big)
     canvas.width = canvas.height = S;
     const ICON_MS = 280;       // tab icons are slow to repaint: change at most this often
     const SCROLL_HOLD = 250;   // and not at all until this long after the last scroll, so scrolling stays smooth
@@ -199,12 +200,12 @@
       ctx.clearRect(0, 0, S, S);   // no block behind it: the tab shows through
       ctx.fillStyle = dark.matches ? '#FFF' : '#000';   // black, or white on a dark tab bar
       const face = function (px) { ctx.font = (st.italic ? 'italic ' : '') + '400 ' + px + 'px ' + st.family; };
-      // size the glyph's ink to the icon's full height (or full width, for a glyph wider than tall)
+      // size the glyph's ink to FILL of the icon's height (or width, for a glyph wider than tall)
       face(S);
       let m = ctx.measureText(text);
       const inkW = m.actualBoundingBoxRight + m.actualBoundingBoxLeft;
       const inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-      if (inkW > 0 && inkH > 0) { face(S * Math.min(S / inkH, S / inkW)); m = ctx.measureText(text); }
+      if (inkW > 0 && inkH > 0) { face(S * FILL * Math.min(S / inkH, S / inkW)); m = ctx.measureText(text); }
       // centre the glyph's ink, whatever its face's metrics
       const x = (S - (m.actualBoundingBoxRight + m.actualBoundingBoxLeft)) / 2 + m.actualBoundingBoxLeft;
       const y = (S + m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
